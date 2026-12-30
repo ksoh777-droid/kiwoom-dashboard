@@ -477,6 +477,8 @@ td.up{color:var(--up)} td.down{color:var(--down)}
 .tab .n{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-left:6px}
 .tab[aria-selected="true"] .n{color:var(--accent-2)}
 .tab-panel[hidden]{display:none}
+.replay-frame{display:block; width:100%; height:800px; border:0; border-radius:16px; background:#131a3d; margin-top:12px}
+@media (max-width:900px){ .replay-frame{height:1280px} }
 .strip-1{grid-template-columns:1fr}
 .strip-2{grid-template-columns:repeat(2,1fr)}
 /* ---------- 휴대폰 (사용자 요청 2026-09-30 "전체를 반응형으로") ----------
@@ -556,7 +558,7 @@ html{-webkit-text-size-adjust:100%}
       <span class="who" id="who"></span>
       <span class="authmsg" id="authmsg"></span>
     </div>
-    <div class="stamp">기준 시각 <b>2026-12-30 09:52 KST</b> · 계좌 <b><span data-secret="account" data-masked="5252****10">5252****10</span></b> · 전략 <b>변곡</b></div>
+    <div class="stamp">기준 시각 <b>2026-12-30 10:13 KST</b> · 계좌 <b><span data-secret="account" data-masked="5252****10">5252****10</span></b> · 전략 <b>변곡</b></div>
     </div>
     <!-- docs/ai-trading.svg 를 빌드 때 인라인한다. 공개 사이트는 index.html 하나만
          복사하므로 외부 파일로 두면 거기서 깨진다. -->
@@ -639,7 +641,7 @@ html{-webkit-text-size-adjust:100%}
   <div class="strip strip-1">
     <div class="chip">
       <span class="k">마지막 갱신</span>
-      <span class="v num">12-30 09:52</span>
+      <span class="v num">12-30 10:13</span>
       <span class="s"><span class="dot live"></span>변곡 돌파 · 15:34 종가 판정 → 18:00 애프터마켓 매수</span>
     </div>
   </div>
@@ -648,6 +650,7 @@ html{-webkit-text-size-adjust:100%}
   <nav class="tabs" role="tablist" aria-label="대시보드 탭">
 <button class="tab hot" role="tab" data-tab="leader" aria-selected="false" aria-controls="tab-leader">주도주매매<span class="n">1</span></button>
 <button class="tab" role="tab" data-tab="newhigh" aria-selected="false" aria-controls="tab-newhigh">신고가근접<span class="n">1</span></button>
+<button class="tab" role="tab" data-tab="replay" aria-selected="false" aria-controls="tab-replay">쪽집게문어<span class="n">1</span></button>
 <button class="tab" role="tab" data-tab="today" aria-selected="false" aria-controls="tab-today">변곡점매매<span class="n">2</span></button>
 <button class="tab" role="tab" data-tab="close" aria-selected="false" aria-controls="tab-close">종가배팅점수<span class="n">1</span></button>
 <button class="tab" role="tab" data-tab="theme" aria-selected="false" aria-controls="tab-theme">오늘의테마<span class="n">2</span></button>
@@ -658,26 +661,26 @@ html{-webkit-text-size-adjust:100%}
 <section>
     <div class="sechead"><h2>주도주 매매</h2><span class="rule"></span>
       <span class="pill vgood">현행 매매 방식</span>
-      <span class="note">2026-12-17 변곡점매매에서 변경 · 정산 18건 · 대기 2건</span></div>
+      <span class="note">2026-12-17 변곡점매매에서 변경 · 정산 20건 · 대기 0건</span></div>
     <div class="note" style="margin-bottom:10px">고르는 기준: 정규장 등락률 8%↑ · 거래대금 300억↑ · 거래대금이 직전 평균의 2배↑ 종목을 테마로 묶어, 거래대금 합이 큰 묶음의 대장주부터 2종목 (상한가로 끝난 종목은 제외).<br>
       정규장 종가 매수 → 다음 날 시가가 +2.25% 이상이면 시가 매도, 오전에 +2.25% 에 닿으면 매도, 못 닿으면 10:00 정리 (비용 차감 전). 결과 마크: 수익률이 0보다 크면 ✓ 성공, 아니면 ✗ 실패.<br>
       고르는 기준은 최근 3년 자료로 확인해 보니 강한 종목 평균과 비슷한 수준이었고(2026-12-18 검증), 2026-12-15 부터 매일 결과를 쌓아 성과를 확인하는 중입니다. 매수가는 정규장 종가, 매도가·시각은 5분봉으로 계산한 기록입니다(주문은 내지 않음). 추적 매도(고점 +2% 뒤 1.5%p 밀리면 매도)는 비교용으로 함께 적습니다.</div>
     
-    <div class="sub"><b>12-30 장중 잠정 주도주</b> <span class="note">09:50 기준 · 종가 확정 전 · 일지에는 기록하지 않음 · 16:15 갱신 때 종가로 확정</span></div>
-    <div class="tbl-wrap"><table><thead><tr><th style="text-align:right">순위</th><th>종목</th><th>묶음</th><th style="text-align:right">현재가</th><th style="text-align:right">등락률</th><th style="text-align:right">거래대금</th><th style="text-align:right">평소 대비</th><th style="text-align:right">시가총액</th></tr></thead><tbody><tr><td class="n">1</td><td><b>지니언스</b> <span class="pos-code">263860</span></td><td>개별 강세</td><td class="n">88,100</td><td class="n"><span class="up">+13.68%</span></td><td class="n">2,335억</td><td class="n">2.0배</td><td class="n">7,999억</td></tr><tr><td class="n">2</td><td><b>에코프로머티</b> <span class="pos-code">450080</span></td><td>개별 강세</td><td class="n">39,200</td><td class="n"><span class="up">+16.49%</span></td><td class="n">404억</td><td class="n">6.5배</td><td class="n">27,759억</td></tr></tbody></table></div>
+    <div class="sub"><b>12-30 장중 잠정 주도주</b> <span class="note">10:09 기준 · 종가 확정 전 · 일지에는 기록하지 않음 · 16:15 갱신 때 종가로 확정</span></div>
+    <div class="tbl-wrap"><table><thead><tr><th style="text-align:right">순위</th><th>종목</th><th>묶음</th><th style="text-align:right">현재가</th><th style="text-align:right">등락률</th><th style="text-align:right">거래대금</th><th style="text-align:right">평소 대비</th><th style="text-align:right">시가총액</th></tr></thead><tbody><tr><td class="n">1</td><td><b>지니언스</b> <span class="pos-code">263860</span></td><td>개별 강세</td><td class="n">86,500</td><td class="n"><span class="up">+11.61%</span></td><td class="n">2,625억</td><td class="n">2.3배</td><td class="n">7,854억</td></tr><tr><td class="n">2</td><td><b>에코프로머티</b> <span class="pos-code">450080</span></td><td>개별 강세</td><td class="n">39,200</td><td class="n"><span class="up">+16.49%</span></td><td class="n">548억</td><td class="n">8.8배</td><td class="n">27,759억</td></tr></tbody></table></div>
     <details class="fold" style="margin-top:10px">
-      <summary><span class="fold-cap">12-30 장중 회차별 잠정 주도주 6회</span><span class="fold-sub">그 시각 값으로 고른 결과 · 늦은 시각이 위</span></summary>
-      <div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>09:50</td><td>지니언스 <span class="pos-code">263860</span> <span class="up">+13.7%</span> <span class="mk">2,335억</span></td><td>에코프로머티 <span class="pos-code">450080</span> <span class="up">+16.5%</span> <span class="mk">404억</span></td></tr><tr><td>09:40</td><td>에코프로머티 <span class="pos-code">450080</span> <span class="up">+16.2%</span> <span class="mk">338억</span></td><td class="muted">-</td></tr><tr><td>09:30</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:20</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:10</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:05</td><td class="muted">-</td><td class="muted">-</td></tr></tbody></table></div>
+      <summary><span class="fold-cap">12-30 장중 회차별 잠정 주도주 7회</span><span class="fold-sub">그 시각 값으로 고른 결과 · 늦은 시각이 위</span></summary>
+      <div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10:09</td><td>지니언스 <span class="pos-code">263860</span> <span class="up">+11.6%</span> <span class="mk">2,625억</span></td><td>에코프로머티 <span class="pos-code">450080</span> <span class="up">+16.5%</span> <span class="mk">548억</span></td></tr><tr><td>09:50</td><td>지니언스 <span class="pos-code">263860</span> <span class="up">+13.7%</span> <span class="mk">2,335억</span></td><td>에코프로머티 <span class="pos-code">450080</span> <span class="up">+16.5%</span> <span class="mk">404억</span></td></tr><tr><td>09:40</td><td>에코프로머티 <span class="pos-code">450080</span> <span class="up">+16.2%</span> <span class="mk">338억</span></td><td class="muted">-</td></tr><tr><td>09:30</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:20</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:10</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:05</td><td class="muted">-</td><td class="muted">-</td></tr></tbody></table></div>
     </details>
     <div style="height:14px"></div>
     <div class="sub"><b>12-29 주도주</b> <span class="note">정규장 종가 기준 · '매수' = 이 종가에 매수 · 다음 거래일 매도 결과를 기록</span></div>
-    <div class="tbl-wrap"><table><thead><tr><th style="text-align:right">순위</th><th>종목</th><th>묶음</th><th style="text-align:right">매수가(종가)</th><th style="text-align:right">등락률</th><th style="text-align:right">거래대금</th><th style="text-align:right">평소 대비</th><th style="text-align:right">시가총액</th><th>결과</th></tr></thead><tbody><tr><td class="n">1</td><td><b>삼성SDI</b> <span class="pos-code">006400</span> <span class="pill buy">매수</span></td><td>태양광_잉곳/웨이퍼/셀/모듈</td><td class="n">470,500</td><td class="n"><span class="up">+11.89%</span></td><td class="n">3,937억</td><td class="n">2.4배</td><td class="n">363,480억</td><td><span class="pill" style="opacity:.6;margin-left:0">⏳ 대기</span></td></tr><tr><td class="n">2</td><td><b>KH바텍</b> <span class="pos-code">060720</span> <span class="pill buy">매수</span></td><td>개별 강세</td><td class="n">20,750</td><td class="n"><span class="up">+10.78%</span></td><td class="n">2,555억</td><td class="n">7.1배</td><td class="n">4,913억</td><td><span class="pill" style="opacity:.6;margin-left:0">⏳ 대기</span></td></tr></tbody></table></div>
+    <div class="tbl-wrap"><table><thead><tr><th style="text-align:right">순위</th><th>종목</th><th>묶음</th><th style="text-align:right">매수가(종가)</th><th style="text-align:right">등락률</th><th style="text-align:right">거래대금</th><th style="text-align:right">평소 대비</th><th style="text-align:right">시가총액</th><th>결과</th></tr></thead><tbody><tr><td class="n">1</td><td><b>삼성SDI</b> <span class="pos-code">006400</span> <span class="pill buy">매수</span></td><td>태양광_잉곳/웨이퍼/셀/모듈</td><td class="n">470,500</td><td class="n"><span class="up">+11.89%</span></td><td class="n">3,937억</td><td class="n">2.4배</td><td class="n">363,480억</td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td></tr><tr><td class="n">2</td><td><b>KH바텍</b> <span class="pos-code">060720</span> <span class="pill buy">매수</span></td><td>개별 강세</td><td class="n">20,750</td><td class="n"><span class="up">+10.78%</span></td><td class="n">2,555억</td><td class="n">7.1배</td><td class="n">4,913억</td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td></tr></tbody></table></div>
     
-    <div class="sub" style="margin-top:14px"><b>12-29 시간별 주도주</b> <span class="note">10~15시 각 시각대 첫 회차에서 그때 값으로 고른 잠정 2종목 · '확정' = 그날 종가 확정 주도주와 같은 종목 · 매수 대상은 종가 확정 2종목</span></div>
-    <div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10시 <span class="mk">10:00</span></td><td>서진시스템 <span class="pos-code">178320</span><br><span class="note">31,850원 <span class="up">+17.7%</span> · 690억</span></td><td class="muted">-</td></tr><tr><td>11시 <span class="mk">11:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">20,850원 <span class="up">+11.3%</span> · 1,446억</span></td><td>서진시스템 <span class="pos-code">178320</span><br><span class="note">33,200원 <span class="up">+22.7%</span> · 1,049억</span></td></tr><tr><td>12시 <span class="mk">12:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">20,800원 <span class="up">+11.1%</span> · 1,984억</span></td><td>서진시스템 <span class="pos-code">178320</span><br><span class="note">34,050원 <span class="up">+25.9%</span> · 1,310억</span></td></tr><tr><td>13시 <span class="mk">13:00</span></td><td>한화솔루션 <span class="pos-code">009830</span><br><span class="note">26,350원 <span class="up">+16.1%</span> · 1,598억</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">20,950원 <span class="up">+11.8%</span> · 2,221억</span></td></tr><tr><td>14시 <span class="mk">14:00</span></td><td>한화솔루션 <span class="pos-code">009830</span><br><span class="note">27,100원 <span class="up">+19.4%</span> · 2,249억</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">20,400원 <span class="up">+8.9%</span> · 2,370억</span></td></tr><tr><td>15시 <span class="mk">15:00</span></td><td>삼성SDI <span class="pos-code">006400</span> <span class="pill vgood">확정</span><br><span class="note">469,500원 <span class="up">+11.7%</span> · 3,624억</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">20,600원 <span class="up">+10.0%</span> · 2,501억</span></td></tr></tbody></table></div>
+    <div class="sub" style="margin-top:14px"><b>12-30 시간별 주도주</b> <span class="note">10~15시 각 시각대 첫 회차에서 그때 값으로 고른 잠정 2종목 · '확정' = 그날 종가 확정 주도주와 같은 종목 · 매수 대상은 종가 확정 2종목</span></div>
+    <div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10시 <span class="mk">10:09</span></td><td>지니언스 <span class="pos-code">263860</span><br><span class="note">86,500원 <span class="up">+11.6%</span> · 2,625억</span></td><td>에코프로머티 <span class="pos-code">450080</span><br><span class="note">39,200원 <span class="up">+16.5%</span> · 548억</span></td></tr></tbody></table></div>
     <details class="fold" style="margin-top:10px">
       <summary><span class="fold-cap">지난 시간별 주도주 5일</span><span class="fold-sub">최근 날이 위</span></summary>
-      <div class="sub" style="margin-top:10px"><b>12-28</b></div><div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10시 <span class="mk">10:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">19,410원 <span class="up">+19.3%</span> · 889억</span></td><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill vgood">확정</span><br><span class="note">52,000원 <span class="up">+15.6%</span> · 670억</span></td></tr><tr><td>11시 <span class="mk">11:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">19,160원 <span class="up">+17.8%</span> · 1,305억</span></td><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill vgood">확정</span><br><span class="note">53,400원 <span class="up">+18.7%</span> · 905억</span></td></tr><tr><td>12시 <span class="mk">12:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">19,050원 <span class="up">+17.1%</span> · 1,427억</span></td><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill vgood">확정</span><br><span class="note">53,750원 <span class="up">+19.4%</span> · 1,024억</span></td></tr><tr><td>13시 <span class="mk">13:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">19,140원 <span class="up">+17.6%</span> · 1,526억</span></td><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill vgood">확정</span><br><span class="note">53,500원 <span class="up">+18.9%</span> · 1,090억</span></td></tr><tr><td>14시 <span class="mk">14:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">18,920원 <span class="up">+16.3%</span> · 1,600억</span></td><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill vgood">확정</span><br><span class="note">54,800원 <span class="up">+21.8%</span> · 1,283억</span></td></tr><tr><td>15시 <span class="mk">15:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">18,760원 <span class="up">+15.3%</span> · 1,676억</span></td><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill vgood">확정</span><br><span class="note">54,300원 <span class="up">+20.7%</span> · 1,435억</span></td></tr></tbody></table></div><div class="sub" style="margin-top:10px"><b>12-24</b></div><div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10시 <span class="mk">10:00</span></td><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill vgood">확정</span><br><span class="note">4,850원 <span class="up">+17.7%</span> · 1,000억</span></td><td>비에이치 <span class="pos-code">090460</span><br><span class="note">20,100원 <span class="up">+24.0%</span> · 616억</span></td></tr><tr><td>11시 <span class="mk">11:00</span></td><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill vgood">확정</span><br><span class="note">4,820원 <span class="up">+17.0%</span> · 1,612억</span></td><td>비에이치 <span class="pos-code">090460</span><br><span class="note">19,960원 <span class="up">+23.1%</span> · 782억</span></td></tr><tr><td>12시 <span class="mk">12:00</span></td><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill vgood">확정</span><br><span class="note">4,965원 <span class="up">+20.5%</span> · 1,976억</span></td><td>비에이치 <span class="pos-code">090460</span><br><span class="note">19,990원 <span class="up">+23.3%</span> · 871억</span></td></tr><tr><td>13시 <span class="mk">13:00</span></td><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill vgood">확정</span><br><span class="note">4,880원 <span class="up">+18.4%</span> · 2,132억</span></td><td>비에이치 <span class="pos-code">090460</span><br><span class="note">19,720원 <span class="up">+21.6%</span> · 917억</span></td></tr><tr><td>14시 <span class="mk">14:00</span></td><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill vgood">확정</span><br><span class="note">5,200원 <span class="up">+26.2%</span> · 2,610억</span></td><td>데스틴파워 <span class="pos-code">273940</span><br><span class="note">9,420원 <span class="up">+8.9%</span> · 1,302억</span></td></tr><tr><td>15시 <span class="mk">15:00</span></td><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill vgood">확정</span><br><span class="note">5,280원 <span class="up">+28.2%</span> · 2,995억</span></td><td>미래에셋벤처투자 <span class="pos-code">100790</span> <span class="pill vgood">확정</span><br><span class="note">24,350원 <span class="up">+14.6%</span> · 1,774억</span></td></tr></tbody></table></div><div class="sub" style="margin-top:10px"><b>12-23</b></div><div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10시 <span class="mk">10:00</span></td><td>인터엑스 <span class="pos-code">480200</span><br><span class="note">11,170원 <span class="up">+23.3%</span> · 939억</span></td><td>지투파워 <span class="pos-code">388050</span><br><span class="note">9,170원 <span class="up">+10.2%</span> · 346억</span></td></tr><tr><td>11시 <span class="mk">11:00</span></td><td>두산에너빌리티 <span class="pos-code">034020</span><br><span class="note">56,800원 <span class="up">+9.4%</span> · 2,059억</span></td><td>인터엑스 <span class="pos-code">480200</span><br><span class="note">10,740원 <span class="up">+18.5%</span> · 1,391억</span></td></tr><tr><td>12시 <span class="mk">12:00</span></td><td>인터엑스 <span class="pos-code">480200</span><br><span class="note">10,880원 <span class="up">+20.1%</span> · 1,579억</span></td><td>삼표시멘트 <span class="pos-code">038500</span> <span class="pill vgood">확정</span><br><span class="note">6,970원 <span class="up">+18.7%</span> · 627억</span></td></tr><tr><td>13시 <span class="mk">13:00</span></td><td>인터엑스 <span class="pos-code">480200</span><br><span class="note">10,980원 <span class="up">+21.2%</span> · 1,707억</span></td><td>삼표시멘트 <span class="pos-code">038500</span> <span class="pill vgood">확정</span><br><span class="note">7,120원 <span class="up">+21.3%</span> · 795억</span></td></tr><tr><td>14시 <span class="mk">14:00</span></td><td>두산에너빌리티 <span class="pos-code">034020</span><br><span class="note">56,300원 <span class="up">+8.5%</span> · 2,805억</span></td><td>삼표시멘트 <span class="pos-code">038500</span> <span class="pill vgood">확정</span><br><span class="note">7,070원 <span class="up">+20.4%</span> · 972억</span></td></tr><tr><td>15시 <span class="mk">15:00</span></td><td>삼표시멘트 <span class="pos-code">038500</span> <span class="pill vgood">확정</span><br><span class="note">7,510원 <span class="up">+27.9%</span> · 1,209억</span></td><td>현대건설 <span class="pos-code">000720</span> <span class="pill vgood">확정</span><br><span class="note">91,300원 <span class="up">+8.4%</span> · 769억</span></td></tr></tbody></table></div><div class="sub" style="margin-top:10px"><b>12-22</b></div><div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10시 <span class="mk">10:00</span></td><td>한컴위드 <span class="pos-code">054920</span> <span class="pill vgood">확정</span><br><span class="note">7,830원 <span class="up">+22.0%</span> · 1,306억</span></td><td>AP위성 <span class="pos-code">211270</span><br><span class="note">12,350원 <span class="up">+18.6%</span> · 699억</span></td></tr><tr><td>11시 <span class="mk">11:00</span></td><td>한컴위드 <span class="pos-code">054920</span> <span class="pill vgood">확정</span><br><span class="note">7,960원 <span class="up">+24.0%</span> · 1,688억</span></td><td>AP위성 <span class="pos-code">211270</span><br><span class="note">12,110원 <span class="up">+16.3%</span> · 823억</span></td></tr><tr><td>12시 <span class="mk">12:00</span></td><td>한컴위드 <span class="pos-code">054920</span> <span class="pill vgood">확정</span><br><span class="note">7,970원 <span class="up">+24.1%</span> · 1,841억</span></td><td>AP위성 <span class="pos-code">211270</span><br><span class="note">12,160원 <span class="up">+16.8%</span> · 857억</span></td></tr><tr><td>13시 <span class="mk">13:00</span></td><td>한컴위드 <span class="pos-code">054920</span> <span class="pill vgood">확정</span><br><span class="note">7,930원 <span class="up">+23.5%</span> · 1,995억</span></td><td>AP위성 <span class="pos-code">211270</span><br><span class="note">12,210원 <span class="up">+17.3%</span> · 932억</span></td></tr><tr><td>14시 <span class="mk">14:00</span></td><td>한컴위드 <span class="pos-code">054920</span> <span class="pill vgood">확정</span><br><span class="note">8,120원 <span class="up">+26.5%</span> · 2,167억</span></td><td>AP위성 <span class="pos-code">211270</span><br><span class="note">12,080원 <span class="up">+16.0%</span> · 1,011억</span></td></tr><tr><td>15시 <span class="mk">15:00</span></td><td>한컴위드 <span class="pos-code">054920</span> <span class="pill vgood">확정</span><br><span class="note">8,110원 <span class="up">+26.3%</span> · 2,423억</span></td><td>하나에어로 <span class="pos-code">271160</span> <span class="pill vgood">확정</span><br><span class="note">8,640원 <span class="up">+22.7%</span> · 1,407억</span></td></tr></tbody></table></div><div class="sub" style="margin-top:10px"><b>12-21</b></div><div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10시 <span class="mk">10:00</span></td><td>드림시큐리티 <span class="pos-code">203650</span><br><span class="note">4,260원 <span class="up">+18.7%</span> · 1,314억</span></td><td>우리넷 <span class="pos-code">115440</span><br><span class="note">16,870원 <span class="up">+21.5%</span> · 581억</span></td></tr><tr><td>11시 <span class="mk">11:00</span></td><td>드림시큐리티 <span class="pos-code">203650</span><br><span class="note">4,275원 <span class="up">+19.1%</span> · 1,601억</span></td><td>우리넷 <span class="pos-code">115440</span><br><span class="note">16,480원 <span class="up">+18.7%</span> · 698억</span></td></tr><tr><td>12시 <span class="mk">12:00</span></td><td>현대차 <span class="pos-code">005380</span> <span class="pill vgood">확정</span><br><span class="note">307,500원 <span class="up">+12.8%</span> · 2,991억</span></td><td>드림시큐리티 <span class="pos-code">203650</span><br><span class="note">4,100원 <span class="up">+14.2%</span> · 1,835억</span></td></tr><tr><td>13시 <span class="mk">13:00</span></td><td>현대차 <span class="pos-code">005380</span> <span class="pill vgood">확정</span><br><span class="note">309,500원 <span class="up">+13.6%</span> · 3,624억</span></td><td>드림시큐리티 <span class="pos-code">203650</span><br><span class="note">3,995원 <span class="up">+11.3%</span> · 1,967억</span></td></tr><tr><td>14시 <span class="mk">14:00</span></td><td>현대차 <span class="pos-code">005380</span> <span class="pill vgood">확정</span><br><span class="note">306,500원 <span class="up">+12.5%</span> · 4,618억</span></td><td>현대오토에버 <span class="pos-code">307950</span> <span class="pill vgood">확정</span><br><span class="note">468,500원 <span class="up">+12.5%</span> · 1,367억</span></td></tr><tr><td>15시 <span class="mk">15:00</span></td><td>현대차 <span class="pos-code">005380</span> <span class="pill vgood">확정</span><br><span class="note">311,500원 <span class="up">+14.3%</span> · 5,615억</span></td><td>현대오토에버 <span class="pos-code">307950</span> <span class="pill vgood">확정</span><br><span class="note">470,000원 <span class="up">+12.8%</span> · 1,486억</span></td></tr></tbody></table></div>
+      <div class="sub" style="margin-top:10px"><b>12-29</b></div><div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10시 <span class="mk">10:00</span></td><td>서진시스템 <span class="pos-code">178320</span><br><span class="note">31,850원 <span class="up">+17.7%</span> · 690억</span></td><td class="muted">-</td></tr><tr><td>11시 <span class="mk">11:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">20,850원 <span class="up">+11.3%</span> · 1,446억</span></td><td>서진시스템 <span class="pos-code">178320</span><br><span class="note">33,200원 <span class="up">+22.7%</span> · 1,049억</span></td></tr><tr><td>12시 <span class="mk">12:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">20,800원 <span class="up">+11.1%</span> · 1,984억</span></td><td>서진시스템 <span class="pos-code">178320</span><br><span class="note">34,050원 <span class="up">+25.9%</span> · 1,310억</span></td></tr><tr><td>13시 <span class="mk">13:00</span></td><td>한화솔루션 <span class="pos-code">009830</span><br><span class="note">26,350원 <span class="up">+16.1%</span> · 1,598억</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">20,950원 <span class="up">+11.8%</span> · 2,221억</span></td></tr><tr><td>14시 <span class="mk">14:00</span></td><td>한화솔루션 <span class="pos-code">009830</span><br><span class="note">27,100원 <span class="up">+19.4%</span> · 2,249억</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">20,400원 <span class="up">+8.9%</span> · 2,370억</span></td></tr><tr><td>15시 <span class="mk">15:00</span></td><td>삼성SDI <span class="pos-code">006400</span> <span class="pill vgood">확정</span><br><span class="note">469,500원 <span class="up">+11.7%</span> · 3,624억</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">20,600원 <span class="up">+10.0%</span> · 2,501억</span></td></tr></tbody></table></div><div class="sub" style="margin-top:10px"><b>12-28</b></div><div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10시 <span class="mk">10:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">19,410원 <span class="up">+19.3%</span> · 889억</span></td><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill vgood">확정</span><br><span class="note">52,000원 <span class="up">+15.6%</span> · 670억</span></td></tr><tr><td>11시 <span class="mk">11:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">19,160원 <span class="up">+17.8%</span> · 1,305억</span></td><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill vgood">확정</span><br><span class="note">53,400원 <span class="up">+18.7%</span> · 905억</span></td></tr><tr><td>12시 <span class="mk">12:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">19,050원 <span class="up">+17.1%</span> · 1,427억</span></td><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill vgood">확정</span><br><span class="note">53,750원 <span class="up">+19.4%</span> · 1,024억</span></td></tr><tr><td>13시 <span class="mk">13:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">19,140원 <span class="up">+17.6%</span> · 1,526억</span></td><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill vgood">확정</span><br><span class="note">53,500원 <span class="up">+18.9%</span> · 1,090억</span></td></tr><tr><td>14시 <span class="mk">14:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">18,920원 <span class="up">+16.3%</span> · 1,600억</span></td><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill vgood">확정</span><br><span class="note">54,800원 <span class="up">+21.8%</span> · 1,283억</span></td></tr><tr><td>15시 <span class="mk">15:00</span></td><td>KH바텍 <span class="pos-code">060720</span> <span class="pill vgood">확정</span><br><span class="note">18,760원 <span class="up">+15.3%</span> · 1,676억</span></td><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill vgood">확정</span><br><span class="note">54,300원 <span class="up">+20.7%</span> · 1,435억</span></td></tr></tbody></table></div><div class="sub" style="margin-top:10px"><b>12-24</b></div><div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10시 <span class="mk">10:00</span></td><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill vgood">확정</span><br><span class="note">4,850원 <span class="up">+17.7%</span> · 1,000억</span></td><td>비에이치 <span class="pos-code">090460</span><br><span class="note">20,100원 <span class="up">+24.0%</span> · 616억</span></td></tr><tr><td>11시 <span class="mk">11:00</span></td><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill vgood">확정</span><br><span class="note">4,820원 <span class="up">+17.0%</span> · 1,612억</span></td><td>비에이치 <span class="pos-code">090460</span><br><span class="note">19,960원 <span class="up">+23.1%</span> · 782억</span></td></tr><tr><td>12시 <span class="mk">12:00</span></td><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill vgood">확정</span><br><span class="note">4,965원 <span class="up">+20.5%</span> · 1,976억</span></td><td>비에이치 <span class="pos-code">090460</span><br><span class="note">19,990원 <span class="up">+23.3%</span> · 871억</span></td></tr><tr><td>13시 <span class="mk">13:00</span></td><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill vgood">확정</span><br><span class="note">4,880원 <span class="up">+18.4%</span> · 2,132억</span></td><td>비에이치 <span class="pos-code">090460</span><br><span class="note">19,720원 <span class="up">+21.6%</span> · 917억</span></td></tr><tr><td>14시 <span class="mk">14:00</span></td><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill vgood">확정</span><br><span class="note">5,200원 <span class="up">+26.2%</span> · 2,610억</span></td><td>데스틴파워 <span class="pos-code">273940</span><br><span class="note">9,420원 <span class="up">+8.9%</span> · 1,302억</span></td></tr><tr><td>15시 <span class="mk">15:00</span></td><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill vgood">확정</span><br><span class="note">5,280원 <span class="up">+28.2%</span> · 2,995억</span></td><td>미래에셋벤처투자 <span class="pos-code">100790</span> <span class="pill vgood">확정</span><br><span class="note">24,350원 <span class="up">+14.6%</span> · 1,774억</span></td></tr></tbody></table></div><div class="sub" style="margin-top:10px"><b>12-23</b></div><div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10시 <span class="mk">10:00</span></td><td>인터엑스 <span class="pos-code">480200</span><br><span class="note">11,170원 <span class="up">+23.3%</span> · 939억</span></td><td>지투파워 <span class="pos-code">388050</span><br><span class="note">9,170원 <span class="up">+10.2%</span> · 346억</span></td></tr><tr><td>11시 <span class="mk">11:00</span></td><td>두산에너빌리티 <span class="pos-code">034020</span><br><span class="note">56,800원 <span class="up">+9.4%</span> · 2,059억</span></td><td>인터엑스 <span class="pos-code">480200</span><br><span class="note">10,740원 <span class="up">+18.5%</span> · 1,391억</span></td></tr><tr><td>12시 <span class="mk">12:00</span></td><td>인터엑스 <span class="pos-code">480200</span><br><span class="note">10,880원 <span class="up">+20.1%</span> · 1,579억</span></td><td>삼표시멘트 <span class="pos-code">038500</span> <span class="pill vgood">확정</span><br><span class="note">6,970원 <span class="up">+18.7%</span> · 627억</span></td></tr><tr><td>13시 <span class="mk">13:00</span></td><td>인터엑스 <span class="pos-code">480200</span><br><span class="note">10,980원 <span class="up">+21.2%</span> · 1,707억</span></td><td>삼표시멘트 <span class="pos-code">038500</span> <span class="pill vgood">확정</span><br><span class="note">7,120원 <span class="up">+21.3%</span> · 795억</span></td></tr><tr><td>14시 <span class="mk">14:00</span></td><td>두산에너빌리티 <span class="pos-code">034020</span><br><span class="note">56,300원 <span class="up">+8.5%</span> · 2,805억</span></td><td>삼표시멘트 <span class="pos-code">038500</span> <span class="pill vgood">확정</span><br><span class="note">7,070원 <span class="up">+20.4%</span> · 972억</span></td></tr><tr><td>15시 <span class="mk">15:00</span></td><td>삼표시멘트 <span class="pos-code">038500</span> <span class="pill vgood">확정</span><br><span class="note">7,510원 <span class="up">+27.9%</span> · 1,209억</span></td><td>현대건설 <span class="pos-code">000720</span> <span class="pill vgood">확정</span><br><span class="note">91,300원 <span class="up">+8.4%</span> · 769억</span></td></tr></tbody></table></div><div class="sub" style="margin-top:10px"><b>12-22</b></div><div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10시 <span class="mk">10:00</span></td><td>한컴위드 <span class="pos-code">054920</span> <span class="pill vgood">확정</span><br><span class="note">7,830원 <span class="up">+22.0%</span> · 1,306억</span></td><td>AP위성 <span class="pos-code">211270</span><br><span class="note">12,350원 <span class="up">+18.6%</span> · 699억</span></td></tr><tr><td>11시 <span class="mk">11:00</span></td><td>한컴위드 <span class="pos-code">054920</span> <span class="pill vgood">확정</span><br><span class="note">7,960원 <span class="up">+24.0%</span> · 1,688억</span></td><td>AP위성 <span class="pos-code">211270</span><br><span class="note">12,110원 <span class="up">+16.3%</span> · 823억</span></td></tr><tr><td>12시 <span class="mk">12:00</span></td><td>한컴위드 <span class="pos-code">054920</span> <span class="pill vgood">확정</span><br><span class="note">7,970원 <span class="up">+24.1%</span> · 1,841억</span></td><td>AP위성 <span class="pos-code">211270</span><br><span class="note">12,160원 <span class="up">+16.8%</span> · 857억</span></td></tr><tr><td>13시 <span class="mk">13:00</span></td><td>한컴위드 <span class="pos-code">054920</span> <span class="pill vgood">확정</span><br><span class="note">7,930원 <span class="up">+23.5%</span> · 1,995억</span></td><td>AP위성 <span class="pos-code">211270</span><br><span class="note">12,210원 <span class="up">+17.3%</span> · 932억</span></td></tr><tr><td>14시 <span class="mk">14:00</span></td><td>한컴위드 <span class="pos-code">054920</span> <span class="pill vgood">확정</span><br><span class="note">8,120원 <span class="up">+26.5%</span> · 2,167억</span></td><td>AP위성 <span class="pos-code">211270</span><br><span class="note">12,080원 <span class="up">+16.0%</span> · 1,011억</span></td></tr><tr><td>15시 <span class="mk">15:00</span></td><td>한컴위드 <span class="pos-code">054920</span> <span class="pill vgood">확정</span><br><span class="note">8,110원 <span class="up">+26.3%</span> · 2,423억</span></td><td>하나에어로 <span class="pos-code">271160</span> <span class="pill vgood">확정</span><br><span class="note">8,640원 <span class="up">+22.7%</span> · 1,407억</span></td></tr></tbody></table></div>
     </details>
     
     <div class="sub" style="margin-top:14px"><b>12-29 거래량·거래대금 급증</b> <span class="note">거래대금 300억 원 이상 · 직전 20거래일 평균의 3배 이상(거래대금 또는 거래량) · 정규장 값 · ETF·스팩·우선주 제외 · 18종목 · 대금 배수 큰 순 · 목록일 뿐 매수 신호가 아닙니다 · 집계 2026-12-29 17:30</span></div>
@@ -687,7 +690,7 @@ html{-webkit-text-size-adjust:100%}
       <div class="sub" style="margin-top:10px"><b>12-28</b> <span class="note">11종목</span></div><div class="tbl-wrap"><table><thead><tr><th>종목</th><th style="text-align:right">종가</th><th style="text-align:right">등락률</th><th style="text-align:right">거래대금</th><th style="text-align:right">대금 배수</th><th style="text-align:right">거래량 배수</th></tr></thead><tbody><tr><td>현대비앤지스틸 <span class="pos-code">004560</span></td><td class="n">14,460</td><td class="n"><span class="up">+19.7%</span></td><td class="n">434억</td><td class="n"><b>30.9배</b></td><td class="n">26.6배</td></tr><tr><td>GC메디아이 <span class="pos-code">032620</span></td><td class="n">4,620</td><td class="n"><span class="up">+12.7%</span></td><td class="n">983억</td><td class="n"><b>29.4배</b></td><td class="n">25.8배</td></tr><tr><td>그린광학 <span class="pos-code">0015G0</span> <span class="mk">2일째</span></td><td class="n">15,220</td><td class="n"><span class="up">+3.6%</span></td><td class="n">663억</td><td class="n"><b>16.9배</b></td><td class="n">14.4배</td></tr><tr><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill buy">주도주</span> <span class="mk">3일째</span></td><td class="n">54,800</td><td class="n"><span class="up">+21.8%</span></td><td class="n">1,501억</td><td class="n"><b>15.9배</b></td><td class="n">13.1배</td></tr><tr><td>메쥬 <span class="pos-code">0088M0</span></td><td class="n">18,790</td><td class="n"><span class="up">+17.1%</span></td><td class="n">353억</td><td class="n"><b>13.8배</b></td><td class="n">11.7배</td></tr><tr><td>페스카로 <span class="pos-code">0015S0</span></td><td class="n">12,900</td><td class="n"><span class="up">+23.3%</span></td><td class="n">856억</td><td class="n"><b>7.1배</b></td><td class="n">6.1배</td></tr><tr><td>마크로젠 <span class="pos-code">038290</span></td><td class="n">24,800</td><td class="n"><span class="up">+27.4%</span></td><td class="n">612억</td><td class="n"><b>6.4배</b></td><td class="n">4.8배</td></tr><tr><td>KH바텍 <span class="pos-code">060720</span> <span class="pill buy">주도주</span></td><td class="n">18,730</td><td class="n"><span class="up">+15.1%</span></td><td class="n">1,715억</td><td class="n"><b>4.7배</b></td><td class="n">4.1배</td></tr><tr><td>비에이치 <span class="pos-code">090460</span> <span class="mk">2일째</span></td><td class="n">20,200</td><td class="n"><span class="up">+1.5%</span></td><td class="n">410억</td><td class="n"><b>4.3배</b></td><td class="n">4배</td></tr><tr><td>삼성에피스홀딩스 <span class="pos-code">0126Z0</span></td><td class="n">449,000</td><td class="n"><span class="up">+9.1%</span></td><td class="n">814억</td><td class="n"><b>3.6배</b></td><td class="n">3.1배</td></tr><tr><td>큐리옥스바이오시스템즈 <span class="pos-code">445680</span></td><td class="n">65,400</td><td class="n"><span class="up">+18.7%</span></td><td class="n">324억</td><td class="n"><b>3.5배</b></td><td class="n">2.5배</td></tr></tbody></table></div><div class="sub" style="margin-top:10px"><b>12-24</b> <span class="note">7종목</span></div><div class="tbl-wrap"><table><thead><tr><th>종목</th><th style="text-align:right">종가</th><th style="text-align:right">등락률</th><th style="text-align:right">거래대금</th><th style="text-align:right">대금 배수</th><th style="text-align:right">거래량 배수</th></tr></thead><tbody><tr><td>비에이치 <span class="pos-code">090460</span></td><td class="n">19,900</td><td class="n"><span class="up">+22.8%</span></td><td class="n">1,188억</td><td class="n"><b>32.5배</b></td><td class="n">27배</td></tr><tr><td>그린광학 <span class="pos-code">0015G0</span></td><td class="n">14,690</td><td class="n"><span class="up">+13.3%</span></td><td class="n">442억</td><td class="n"><b>25.4배</b></td><td class="n">20.8배</td></tr><tr><td>아주IB투자 <span class="pos-code">027360</span> <span class="pill buy">주도주</span></td><td class="n">5,160</td><td class="n"><span class="up">+25.2%</span></td><td class="n">3,162억</td><td class="n"><b>11.1배</b></td><td class="n">8.4배</td></tr><tr><td>혜인 <span class="pos-code">003010</span></td><td class="n">6,870</td><td class="n"><span class="up">+0.6%</span></td><td class="n">324억</td><td class="n"><b>9배</b></td><td class="n">8.3배</td></tr><tr><td>LS에코에너지 <span class="pos-code">229640</span> <span class="mk">2일째</span></td><td class="n">45,000</td><td class="n"><span class="down">-12.4%</span></td><td class="n">394억</td><td class="n"><b>5.1배</b></td><td class="n">5배</td></tr><tr><td>화신정공 <span class="pos-code">126640</span></td><td class="n">4,300</td><td class="n"><span class="up">+11.2%</span></td><td class="n">1,017억</td><td class="n"><b>5배</b></td><td class="n">4.4배</td></tr><tr><td>삼표시멘트 <span class="pos-code">038500</span> <span class="mk">2일째</span></td><td class="n">7,180</td><td class="n"><span class="down">-2.5%</span></td><td class="n">552억</td><td class="n"><b>4.5배</b></td><td class="n">4배</td></tr></tbody></table></div><div class="sub" style="margin-top:10px"><b>12-23</b> <span class="note">12종목</span></div><div class="tbl-wrap"><table><thead><tr><th>종목</th><th style="text-align:right">종가</th><th style="text-align:right">등락률</th><th style="text-align:right">거래대금</th><th style="text-align:right">대금 배수</th><th style="text-align:right">거래량 배수</th></tr></thead><tbody><tr><td>삼표시멘트 <span class="pos-code">038500</span> <span class="pill buy">주도주</span></td><td class="n">7,360</td><td class="n"><span class="up">+25.4%</span></td><td class="n">1,363억</td><td class="n"><b>25.2배</b></td><td class="n">21배</td></tr><tr><td>LS에코에너지 <span class="pos-code">229640</span> <span class="pill skip">상한가</span></td><td class="n">51,400</td><td class="n"><span class="up">+29.8%</span></td><td class="n">672억</td><td class="n"><b>14.4배</b></td><td class="n">11.7배</td></tr><tr><td>오르비텍 <span class="pos-code">046120</span></td><td class="n">4,900</td><td class="n"><span class="up">+13.3%</span></td><td class="n">438억</td><td class="n"><b>13.7배</b></td><td class="n">10.8배</td></tr><tr><td>AP위성 <span class="pos-code">211270</span> <span class="mk">2일째</span></td><td class="n">14,060</td><td class="n"><span class="up">+3.9%</span></td><td class="n">1,400억</td><td class="n"><b>9.8배</b></td><td class="n">7.5배</td></tr><tr><td>제이에스링크 <span class="pos-code">127120</span></td><td class="n">27,500</td><td class="n"><span class="up">+24.7%</span></td><td class="n">388억</td><td class="n"><b>5배</b></td><td class="n">4배</td></tr><tr><td>비에이치아이 <span class="pos-code">083650</span></td><td class="n">46,950</td><td class="n"><span class="up">+5.7%</span></td><td class="n">469억</td><td class="n"><b>4.9배</b></td><td class="n">4배</td></tr><tr><td>리브스메드 <span class="pos-code">491000</span></td><td class="n">30,550</td><td class="n"><span class="down">-25.8%</span></td><td class="n">840억</td><td class="n"><b>3.9배</b></td><td class="n">6.1배</td></tr><tr><td>고려아연 <span class="pos-code">010130</span></td><td class="n">1,070,000</td><td class="n"><span class="up">+9.2%</span></td><td class="n">582억</td><td class="n"><b>3.6배</b></td><td class="n">3.2배</td></tr><tr><td>한전기술 <span class="pos-code">052690</span></td><td class="n">84,000</td><td class="n"><span class="up">+10.2%</span></td><td class="n">487억</td><td class="n"><b>3.6배</b></td><td class="n">3.2배</td></tr><tr><td>한온시스템 <span class="pos-code">018880</span></td><td class="n">3,925</td><td class="n"><span class="up">+5.8%</span></td><td class="n">495억</td><td class="n"><b>3.2배</b></td><td class="n">3배</td></tr><tr><td>두산에너빌리티 <span class="pos-code">034020</span></td><td class="n">55,900</td><td class="n"><span class="up">+7.7%</span></td><td class="n">3,312억</td><td class="n"><b>3배</b></td><td class="n">2.6배</td></tr><tr><td>지씨지놈 <span class="pos-code">340450</span> <span class="mk">3일째</span></td><td class="n">14,190</td><td class="n"><span class="down">-10.0%</span></td><td class="n">551억</td><td class="n"><b>3배</b></td><td class="n">2.7배</td></tr></tbody></table></div><div class="sub" style="margin-top:10px"><b>12-22</b> <span class="note">12종목</span></div><div class="tbl-wrap"><table><thead><tr><th>종목</th><th style="text-align:right">종가</th><th style="text-align:right">등락률</th><th style="text-align:right">거래대금</th><th style="text-align:right">대금 배수</th><th style="text-align:right">거래량 배수</th></tr></thead><tbody><tr><td>AP위성 <span class="pos-code">211270</span> <span class="pill skip">상한가</span></td><td class="n">13,530</td><td class="n"><span class="up">+30.0%</span></td><td class="n">1,421억</td><td class="n"><b>19.5배</b></td><td class="n">15.6배</td></tr><tr><td>마크로젠 <span class="pos-code">038290</span></td><td class="n">21,650</td><td class="n"><span class="up">+14.0%</span></td><td class="n">645억</td><td class="n"><b>13.6배</b></td><td class="n">9.7배</td></tr><tr><td>넥스아이 <span class="pos-code">493410</span></td><td class="n">6,180</td><td class="n"><span class="up">+16.2%</span></td><td class="n">829억</td><td class="n"><b>9배</b></td><td class="n">6.9배</td></tr><tr><td>자화전자 <span class="pos-code">033240</span></td><td class="n">24,800</td><td class="n"><span class="up">+5.3%</span></td><td class="n">405억</td><td class="n"><b>7.9배</b></td><td class="n">6.2배</td></tr><tr><td>지씨지놈 <span class="pos-code">340450</span> <span class="mk">2일째</span></td><td class="n">15,760</td><td class="n"><span class="up">+4.1%</span></td><td class="n">825억</td><td class="n"><b>5.8배</b></td><td class="n">4.3배</td></tr><tr><td>아리바이오랩 <span class="pos-code">261780</span></td><td class="n">5,070</td><td class="n"><span class="up">+6.4%</span></td><td class="n">586억</td><td class="n"><b>5.7배</b></td><td class="n">4.5배</td></tr><tr><td>한컴위드 <span class="pos-code">054920</span> <span class="pill buy">주도주</span></td><td class="n">8,080</td><td class="n"><span class="up">+25.9%</span></td><td class="n">2,504억</td><td class="n"><b>5.6배</b></td><td class="n">4.6배</td></tr><tr><td>삼성에피스홀딩스 <span class="pos-code">0126Z0</span></td><td class="n">403,000</td><td class="n"><span class="up">+14.2%</span></td><td class="n">923억</td><td class="n"><b>5.5배</b></td><td class="n">5.2배</td></tr><tr><td>삼미금속 <span class="pos-code">012210</span> <span class="mk">3일째</span></td><td class="n">10,010</td><td class="n"><span class="down">-1.4%</span></td><td class="n">575억</td><td class="n"><b>5.1배</b></td><td class="n">4.3배</td></tr><tr><td>웹케시 <span class="pos-code">053580</span></td><td class="n">10,080</td><td class="n"><span class="up">+7.3%</span></td><td class="n">381억</td><td class="n"><b>4.8배</b></td><td class="n">4.4배</td></tr><tr><td>한국항공우주 <span class="pos-code">047810</span></td><td class="n">106,500</td><td class="n"><span class="up">+6.9%</span></td><td class="n">746억</td><td class="n"><b>3.3배</b></td><td class="n">3.2배</td></tr><tr><td>현대차 <span class="pos-code">005380</span> <span class="mk">2일째</span></td><td class="n">316,000</td><td class="n"><span class="up">+0.6%</span></td><td class="n">4,725억</td><td class="n"><b>3배</b></td><td class="n">2.6배</td></tr></tbody></table></div><div class="sub" style="margin-top:10px"><b>12-21</b> <span class="note">14종목</span></div><div class="tbl-wrap"><table><thead><tr><th>종목</th><th style="text-align:right">종가</th><th style="text-align:right">등락률</th><th style="text-align:right">거래대금</th><th style="text-align:right">대금 배수</th><th style="text-align:right">거래량 배수</th></tr></thead><tbody><tr><td>삼미금속 <span class="pos-code">012210</span> <span class="mk">2일째</span></td><td class="n">10,150</td><td class="n"><span class="up">+19.3%</span></td><td class="n">1,310억</td><td class="n"><b>27배</b></td><td class="n">21.6배</td></tr><tr><td>메타바이오메드 <span class="pos-code">059210</span></td><td class="n">5,060</td><td class="n"><span class="up">+17.7%</span></td><td class="n">438억</td><td class="n"><b>14.2배</b></td><td class="n">12.8배</td></tr><tr><td>다우데이타 <span class="pos-code">032190</span> <span class="mk">2일째</span></td><td class="n">25,100</td><td class="n"><span class="up">+1.4%</span></td><td class="n">450억</td><td class="n"><b>8.7배</b></td><td class="n">7.5배</td></tr><tr><td>지씨지놈 <span class="pos-code">340450</span> <span class="pill skip">상한가</span></td><td class="n">15,140</td><td class="n"><span class="up">+30.0%</span></td><td class="n">843억</td><td class="n"><b>8.3배</b></td><td class="n">6.4배</td></tr><tr><td>우리로 <span class="pos-code">046970</span></td><td class="n">7,670</td><td class="n"><span class="up">+7.3%</span></td><td class="n">442억</td><td class="n"><b>6.3배</b></td><td class="n">5.2배</td></tr><tr><td>우리넷 <span class="pos-code">115440</span> <span class="mk">2일째</span></td><td class="n">15,320</td><td class="n"><span class="up">+10.4%</span></td><td class="n">938억</td><td class="n"><b>6.1배</b></td><td class="n">4.5배</td></tr><tr><td>프로티나 <span class="pos-code">468530</span></td><td class="n">98,600</td><td class="n"><span class="up">+18.5%</span></td><td class="n">1,043억</td><td class="n"><b>5.5배</b></td><td class="n">3.9배</td></tr><tr><td>드림시큐리티 <span class="pos-code">203650</span></td><td class="n">3,830</td><td class="n"><span class="up">+6.7%</span></td><td class="n">2,274억</td><td class="n"><b>5.3배</b></td><td class="n">4.1배</td></tr><tr><td>현대차 <span class="pos-code">005380</span> <span class="pill buy">주도주</span></td><td class="n">314,000</td><td class="n"><span class="up">+15.2%</span></td><td class="n">6,670억</td><td class="n"><b>5.2배</b></td><td class="n">4.7배</td></tr><tr><td>쓰리빌리언 <span class="pos-code">394800</span></td><td class="n">13,220</td><td class="n"><span class="up">+20.7%</span></td><td class="n">386억</td><td class="n"><b>5.2배</b></td><td class="n">3.5배</td></tr><tr><td>윈스테크넷 <span class="pos-code">136540</span> <span class="mk">3일째</span></td><td class="n">26,900</td><td class="n"><span class="up">+7.0%</span></td><td class="n">1,231억</td><td class="n"><b>4.2배</b></td><td class="n">3.1배</td></tr><tr><td>쏠리드 <span class="pos-code">050890</span></td><td class="n">11,100</td><td class="n"><span class="up">+7.6%</span></td><td class="n">593억</td><td class="n"><b>4배</b></td><td class="n">3.5배</td></tr><tr><td>LIG아큐버 <span class="pos-code">073490</span></td><td class="n">51,400</td><td class="n"><span class="up">+9.0%</span></td><td class="n">351억</td><td class="n"><b>3.3배</b></td><td class="n">2.8배</td></tr><tr><td>현대오토에버 <span class="pos-code">307950</span> <span class="pill buy">주도주</span></td><td class="n">473,500</td><td class="n"><span class="up">+13.7%</span></td><td class="n">1,542억</td><td class="n"><b>3.2배</b></td><td class="n">2.6배</td></tr></tbody></table></div>
     </details>
     <div class="sub" style="margin-top:14px"><b>누적 성과</b> <span class="note">비용 차감 전</span></div>
-    <div class="note" style="margin:0 0 8px">매매 18건 · <b>✓ 성공 13</b> · ✗ 실패 5 · 승률 72% · 거래당 평균 +1.61% · 수익률 합 +28.96%p</div><div class="tbl-wrap"><table><thead><tr><th>기준 (종가 매수 뒤)</th><th style="text-align:right">거래당 평균</th><th style="text-align:right">승률</th><th style="text-align:right">최악</th><th style="text-align:right">최고</th></tr></thead><tbody><tr><td>매매 규칙 — +2.25% 도달 또는 시가 매도 · 못 닿으면 10:00 정리 (현행)</td><td class="n"><span class="up">+1.61%</span></td><td class="n">72%</td><td class="n"><span class="down">-6.06%</span></td><td class="n"><span class="up">+9.67%</span></td></tr><tr><td>비교: 추적 매도 (고점 +2% 뒤 1.5%p 밀리면 매도 · 아니면 10:00 정리)</td><td class="n"><span class="up">+1.68%</span></td><td class="n">67%</td><td class="n"><span class="down">-6.06%</span></td><td class="n"><span class="up">+8.86%</span></td></tr><tr><td>다음 날 시가</td><td class="n"><span class="up">+0.72%</span></td><td class="n">39%</td><td class="n"><span class="down">-2.17%</span></td><td class="n"><span class="up">+9.67%</span></td></tr><tr><td>다음 날 10:00</td><td class="n"><span class="up">+0.84%</span></td><td class="n">44%</td><td class="n"><span class="down">-9.08%</span></td><td class="n"><span class="up">+21.61%</span></td></tr><tr><td>다음 날 고가</td><td class="n"><span class="up">+6.80%</span></td><td class="n">94%</td><td class="n"><span class="down">-1.07%</span></td><td class="n"><span class="up">+28.03%</span></td></tr><tr><td>다음 날 종가</td><td class="n"><span class="up">+0.58%</span></td><td class="n">44%</td><td class="n"><span class="down">-5.98%</span></td><td class="n"><span class="up">+10.78%</span></td></tr></tbody></table></div>
+    <div class="note" style="margin:0 0 8px">매매 20건 · <b>✓ 성공 13</b> · ✗ 실패 7 · 승률 65% · 거래당 평균 +1.38% · 수익률 합 +27.60%p</div><div class="tbl-wrap"><table><thead><tr><th>기준 (종가 매수 뒤)</th><th style="text-align:right">거래당 평균</th><th style="text-align:right">승률</th><th style="text-align:right">최악</th><th style="text-align:right">최고</th></tr></thead><tbody><tr><td>매매 규칙 — +2.25% 도달 또는 시가 매도 · 못 닿으면 10:00 정리 (현행)</td><td class="n"><span class="up">+1.38%</span></td><td class="n">65%</td><td class="n"><span class="down">-6.06%</span></td><td class="n"><span class="up">+9.67%</span></td></tr><tr><td>비교: 추적 매도 (고점 +2% 뒤 1.5%p 밀리면 매도 · 아니면 10:00 정리)</td><td class="n"><span class="up">+1.44%</span></td><td class="n">60%</td><td class="n"><span class="down">-6.06%</span></td><td class="n"><span class="up">+8.86%</span></td></tr><tr><td>다음 날 시가</td><td class="n"><span class="up">+0.47%</span></td><td class="n">35%</td><td class="n"><span class="down">-2.17%</span></td><td class="n"><span class="up">+9.67%</span></td></tr><tr><td>다음 날 10:00</td><td class="n"><span class="up">+0.69%</span></td><td class="n">40%</td><td class="n"><span class="down">-9.08%</span></td><td class="n"><span class="up">+21.61%</span></td></tr><tr><td>다음 날 고가</td><td class="n"><span class="up">+6.80%</span></td><td class="n">94%</td><td class="n"><span class="down">-1.07%</span></td><td class="n"><span class="up">+28.03%</span></td></tr><tr><td>다음 날 종가</td><td class="n"><span class="up">+0.58%</span></td><td class="n">44%</td><td class="n"><span class="down">-5.98%</span></td><td class="n"><span class="up">+10.78%</span></td></tr></tbody></table></div>
     <div class="sub" style="margin-top:14px"><b>주도주 vs 변곡 선정</b> <span class="note">12-15 부터 · 둘 다 정산된 선정일 6일 · 추적 매도 = 고점 +2% 뒤 1.5%p 밀리면 매도·10:00 정리 · 예전 규칙 = +2.25% 도달 또는 10:00 정리 · 비용 차감 전</span></div>
     <div class="tbl-wrap"><table><thead><tr><th>그룹</th><th style="text-align:right">건수</th><th style="text-align:right">평균</th><th style="text-align:right">승률</th>
       <th style="text-align:right">최악</th><th style="text-align:right">최고</th></tr></thead><tbody><tr><td>주도주 2종목 · 예전 규칙 <span class="pill vgood">현행</span></td><td style="text-align:right">12</td><td style="text-align:right" class="up">+1.60%</td><td style="text-align:right">75%</td><td style="text-align:right">-3.41%</td><td style="text-align:right">+6.41%</td></tr><tr><td>주도주 2종목 · 추적 매도 <span class="mk">비교</span></td><td style="text-align:right">12</td><td style="text-align:right" class="up">+1.60%</td><td style="text-align:right">67%</td><td style="text-align:right">-3.09%</td><td style="text-align:right">+8.86%</td></tr><tr><td>변곡 선정 2종목 · 예전 규칙</td><td style="text-align:right">12</td><td style="text-align:right" class="up">+1.67%</td><td style="text-align:right">83%</td><td style="text-align:right">-3.65%</td><td style="text-align:right">+6.32%</td></tr></tbody></table></div>
@@ -695,7 +698,7 @@ html{-webkit-text-size-adjust:100%}
     <div class="tbl-wrap"><table style="white-space:nowrap"><thead><tr><th>선정일</th><th>결과</th><th>종목</th><th style="text-align:right">매수가</th><th style="text-align:right">등락률</th>
       <th style="text-align:right">거래대금</th><th style="text-align:right">매도가 · 시각</th><th style="text-align:right">수익률</th>
       <th style="text-align:right">익일 시가</th><th style="text-align:right">10:00</th><th style="text-align:right">고가</th>
-      <th style="text-align:right">종가</th><th style="text-align:right">추적 매도(비교)</th></tr></thead><tbody><tr><td>12-29</td><td><span class="pill" style="opacity:.6;margin-left:0">⏳ 대기</span></td><td>삼성SDI <span class="pos-code">006400</span></td><td class="n">470,500</td><td class="n"><span class="up">+11.9%</span></td><td class="n">3,937억</td><td class="n"><span class="muted">-</span></td><td class="n"><b><span class="muted">-</span></b></td><td class="n"><span class="muted">-</span></td><td class="n"><span class="muted">-</span></td><td class="n"><span class="muted">-</span></td><td class="n"><span class="muted">-</span></td><td class="n"><span class="muted">-</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill" style="opacity:.6;margin-left:0">⏳ 대기</span></td><td>KH바텍 <span class="pos-code">060720</span></td><td class="n">20,750</td><td class="n"><span class="up">+10.8%</span></td><td class="n">2,555억</td><td class="n"><span class="muted">-</span></td><td class="n"><b><span class="muted">-</span></b></td><td class="n"><span class="muted">-</span></td><td class="n"><span class="muted">-</span></td><td class="n"><span class="muted">-</span></td><td class="n"><span class="muted">-</span></td><td class="n"><span class="muted">-</span></td></tr><tr><td>12-28</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>KH바텍 <span class="pos-code">060720</span></td><td class="n">18,730</td><td class="n"><span class="up">+15.1%</span></td><td class="n">1,720억</td><td class="n">19,151 <span class="mk">09:15</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-1.23%</span></td><td class="n"><span class="up">+2.40%</span></td><td class="n"><span class="up">+15.06%</span></td><td class="n"><span class="up">+10.78%</span></td><td class="n"><span class="up">+4.11%</span> <span class="mk">09:25</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">시가 매도</span></td><td>LS에코에너지 <span class="pos-code">229640</span></td><td class="n">54,800</td><td class="n"><span class="up">+21.8%</span></td><td class="n">1,500억</td><td class="n">60,100 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+9.67%</span></b></td><td class="n"><span class="up">+9.67%</span></td><td class="n"><span class="up">+3.83%</span></td><td class="n"><span class="up">+11.31%</span></td><td class="n"><span class="up">+4.38%</span></td><td class="n"><span class="up">+8.03%</span> <span class="mk">09:05</span></td></tr><tr><td>12-24</td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td><td>아주IB투자 <span class="pos-code">027360</span></td><td class="n">5,160</td><td class="n"><span class="up">+25.2%</span></td><td class="n">3,162억</td><td class="n">5,130 <span class="mk">10:00</span></td><td class="n"><b><span class="down">-0.58%</span></b></td><td class="n"><span class="">+0.00%</span></td><td class="n"><span class="down">-0.58%</span></td><td class="n"><span class="up">+0.78%</span></td><td class="n"><span class="down">-2.91%</span></td><td class="n"><span class="down">-0.58%</span> <span class="mk">10:00</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>미래에셋벤처투자 <span class="pos-code">100790</span></td><td class="n">23,900</td><td class="n"><span class="up">+12.5%</span></td><td class="n">1,902억</td><td class="n">24,437 <span class="mk">09:30</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-1.88%</span></td><td class="n"><span class="up">+4.60%</span></td><td class="n"><span class="up">+6.69%</span></td><td class="n"><span class="up">+2.09%</span></td><td class="n"><span class="up">+0.59%</span> <span class="mk">09:15</span></td></tr><tr><td>12-23</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>삼표시멘트 <span class="pos-code">038500</span></td><td class="n">7,360</td><td class="n"><span class="up">+25.4%</span></td><td class="n">1,366억</td><td class="n">7,525 <span class="mk">09:05</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-2.17%</span></td><td class="n"><span class="down">-1.09%</span></td><td class="n"><span class="up">+7.20%</span></td><td class="n"><span class="down">-2.45%</span></td><td class="n"><span class="up">+2.04%</span> <span class="mk">09:15</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>현대건설 <span class="pos-code">000720</span></td><td class="n">91,400</td><td class="n"><span class="up">+8.6%</span></td><td class="n">840억</td><td class="n">93,456 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-0.33%</span></td><td class="n"><span class="down">-0.55%</span></td><td class="n"><span class="up">+2.41%</span></td><td class="n"><span class="down">-0.98%</span></td><td class="n"><span class="">+0.00%</span> <span class="mk">09:05</span></td></tr><tr><td>12-22</td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td><td>한컴위드 <span class="pos-code">054920</span></td><td class="n">8,080</td><td class="n"><span class="up">+25.9%</span></td><td class="n">2,504억</td><td class="n">7,590 <span class="mk">10:00</span></td><td class="n"><b><span class="down">-6.06%</span></b></td><td class="n"><span class="up">+0.87%</span></td><td class="n"><span class="down">-6.06%</span></td><td class="n"><span class="up">+4.95%</span></td><td class="n"><span class="down">-2.35%</span></td><td class="n"><span class="down">-6.06%</span> <span class="mk">10:00</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>하나에어로 <span class="pos-code">271160</span></td><td class="n">8,700</td><td class="n"><span class="up">+23.6%</span></td><td class="n">1,777억</td><td class="n">8,895 <span class="mk">09:05</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-1.84%</span></td><td class="n"><span class="down">-9.08%</span></td><td class="n"><span class="up">+6.67%</span></td><td class="n"><span class="down">-5.98%</span></td><td class="n"><span class="up">+4.93%</span> <span class="mk">09:10</span></td></tr><tr><td>12-21</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>현대차 <span class="pos-code">005380</span></td><td class="n">314,000</td><td class="n"><span class="up">+15.2%</span></td><td class="n">6,677억</td><td class="n">321,065 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="up">+0.96%</span></td><td class="n"><span class="up">+2.07%</span></td><td class="n"><span class="up">+4.30%</span></td><td class="n"><span class="up">+0.64%</span></td><td class="n"><span class="up">+1.05%</span> <span class="mk">09:05</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td><td>현대오토에버 <span class="pos-code">307950</span></td><td class="n">473,500</td><td class="n"><span class="up">+13.7%</span></td><td class="n">1,543억</td><td class="n">472,500 <span class="mk">10:00</span></td><td class="n"><b><span class="down">-0.21%</span></b></td><td class="n"><span class="">+0.00%</span></td><td class="n"><span class="down">-0.21%</span></td><td class="n"><span class="up">+1.06%</span></td><td class="n"><span class="down">-1.58%</span></td><td class="n"><span class="down">-0.21%</span> <span class="mk">10:00</span></td></tr><tr><td>12-20</td><td class="muted" colspan="12">선정 없음</td></tr><tr><td>12-18</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">시가 매도</span></td><td>우리넷 <span class="pos-code">115440</span></td><td class="n">13,880</td><td class="n"><span class="up">+22.2%</span></td><td class="n">953억</td><td class="n">14,770 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+6.41%</span></b></td><td class="n"><span class="up">+6.41%</span></td><td class="n"><span class="up">+21.61%</span></td><td class="n"><span class="up">+28.03%</span></td><td class="n"><span class="up">+10.37%</span></td><td class="n"><span class="up">+8.86%</span> <span class="mk">09:05</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td><td>넥스아이 <span class="pos-code">493410</span></td><td class="n">5,580</td><td class="n"><span class="up">+16.7%</span></td><td class="n">727억</td><td class="n">5,390 <span class="mk">10:00</span></td><td class="n"><b><span class="down">-3.41%</span></b></td><td class="n"><span class="up">+0.36%</span></td><td class="n"><span class="down">-3.41%</span></td><td class="n"><span class="up">+2.15%</span></td><td class="n"><span class="down">-4.66%</span></td><td class="n"><span class="down">-0.18%</span> <span class="mk">09:05</span></td></tr><tr><td>12-17</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>안랩 <span class="pos-code">053800</span></td><td class="n">308,000</td><td class="n"><span class="up">+25.7%</span></td><td class="n">3,820억</td><td class="n">314,930 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-0.49%</span></td><td class="n"><span class="down">-1.79%</span></td><td class="n"><span class="up">+9.58%</span></td><td class="n"><span class="up">+5.52%</span></td><td class="n"><span class="up">+2.40%</span> <span class="mk">09:10</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td><td>하나에어로 <span class="pos-code">271160</span></td><td class="n">7,450</td><td class="n"><span class="up">+11.4%</span></td><td class="n">858억</td><td class="n">7,220 <span class="mk">10:00</span></td><td class="n"><b><span class="down">-3.09%</span></b></td><td class="n"><span class="down">-1.34%</span></td><td class="n"><span class="down">-3.09%</span></td><td class="n"><span class="down">-1.07%</span></td><td class="n"><span class="down">-4.43%</span></td><td class="n"><span class="down">-3.09%</span> <span class="mk">10:00</span></td></tr><tr><td>12-16</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>미래에셋벤처투자 <span class="pos-code">100790</span></td><td class="n">22,050</td><td class="n"><span class="up">+9.2%</span></td><td class="n">1,870억</td><td class="n">22,546 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-0.68%</span></td><td class="n"><span class="up">+2.27%</span></td><td class="n"><span class="up">+5.90%</span></td><td class="n"><span class="up">+1.13%</span></td><td class="n"><span class="up">+4.39%</span> <span class="mk">09:10</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">시가 매도</span></td><td>SFA반도체 <span class="pos-code">036540</span></td><td class="n">9,650</td><td class="n"><span class="up">+15.6%</span></td><td class="n">1,276억</td><td class="n">10,010 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+3.73%</span></b></td><td class="n"><span class="up">+3.73%</span></td><td class="n"><span class="down">-0.73%</span></td><td class="n"><span class="up">+3.83%</span></td><td class="n"><span class="up">+2.28%</span></td><td class="n"><span class="up">+1.66%</span> <span class="mk">09:05</span></td></tr><tr><td>12-15</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>코나아이 <span class="pos-code">052400</span></td><td class="n">34,700</td><td class="n"><span class="up">+21.8%</span></td><td class="n">1,221억</td><td class="n">35,480 <span class="mk">09:05</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="up">+1.15%</span></td><td class="n"><span class="up">+3.17%</span></td><td class="n"><span class="up">+9.37%</span></td><td class="n"><span class="down">-1.15%</span></td><td class="n"><span class="up">+0.72%</span> <span class="mk">09:10</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>인텔리빅스 <span class="pos-code">420610</span></td><td class="n">12,870</td><td class="n"><span class="up">+20.9%</span></td><td class="n">957억</td><td class="n">13,159 <span class="mk">09:15</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-0.23%</span></td><td class="n"><span class="up">+1.71%</span></td><td class="n"><span class="up">+4.12%</span></td><td class="n"><span class="down">-0.31%</span></td><td class="n"><span class="up">+1.52%</span> <span class="mk">09:25</span></td></tr></tbody></table></div>
+      <th style="text-align:right">종가</th><th style="text-align:right">추적 매도(비교)</th></tr></thead><tbody><tr><td>12-29</td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td><td>삼성SDI <span class="pos-code">006400</span></td><td class="n">470,500</td><td class="n"><span class="up">+11.9%</span></td><td class="n">3,937억</td><td class="n">467,500 <span class="mk">10:00</span></td><td class="n"><b><span class="down">-0.64%</span></b></td><td class="n"><span class="down">-1.49%</span></td><td class="n"><span class="down">-0.64%</span></td><td class="n"><span class="muted">-</span></td><td class="n"><span class="muted">-</span></td><td class="n"><span class="down">-0.64%</span> <span class="mk">10:00</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td><td>KH바텍 <span class="pos-code">060720</span></td><td class="n">20,750</td><td class="n"><span class="up">+10.8%</span></td><td class="n">2,555억</td><td class="n">20,600 <span class="mk">10:00</span></td><td class="n"><b><span class="down">-0.72%</span></b></td><td class="n"><span class="down">-2.17%</span></td><td class="n"><span class="down">-0.72%</span></td><td class="n"><span class="muted">-</span></td><td class="n"><span class="muted">-</span></td><td class="n"><span class="down">-0.72%</span> <span class="mk">10:00</span></td></tr><tr><td>12-28</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>KH바텍 <span class="pos-code">060720</span></td><td class="n">18,730</td><td class="n"><span class="up">+15.1%</span></td><td class="n">1,720억</td><td class="n">19,151 <span class="mk">09:15</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-1.23%</span></td><td class="n"><span class="up">+2.40%</span></td><td class="n"><span class="up">+15.06%</span></td><td class="n"><span class="up">+10.78%</span></td><td class="n"><span class="up">+4.11%</span> <span class="mk">09:25</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">시가 매도</span></td><td>LS에코에너지 <span class="pos-code">229640</span></td><td class="n">54,800</td><td class="n"><span class="up">+21.8%</span></td><td class="n">1,500억</td><td class="n">60,100 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+9.67%</span></b></td><td class="n"><span class="up">+9.67%</span></td><td class="n"><span class="up">+3.83%</span></td><td class="n"><span class="up">+11.31%</span></td><td class="n"><span class="up">+4.38%</span></td><td class="n"><span class="up">+8.03%</span> <span class="mk">09:05</span></td></tr><tr><td>12-24</td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td><td>아주IB투자 <span class="pos-code">027360</span></td><td class="n">5,160</td><td class="n"><span class="up">+25.2%</span></td><td class="n">3,162억</td><td class="n">5,130 <span class="mk">10:00</span></td><td class="n"><b><span class="down">-0.58%</span></b></td><td class="n"><span class="">+0.00%</span></td><td class="n"><span class="down">-0.58%</span></td><td class="n"><span class="up">+0.78%</span></td><td class="n"><span class="down">-2.91%</span></td><td class="n"><span class="down">-0.58%</span> <span class="mk">10:00</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>미래에셋벤처투자 <span class="pos-code">100790</span></td><td class="n">23,900</td><td class="n"><span class="up">+12.5%</span></td><td class="n">1,902억</td><td class="n">24,437 <span class="mk">09:30</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-1.88%</span></td><td class="n"><span class="up">+4.60%</span></td><td class="n"><span class="up">+6.69%</span></td><td class="n"><span class="up">+2.09%</span></td><td class="n"><span class="up">+0.59%</span> <span class="mk">09:15</span></td></tr><tr><td>12-23</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>삼표시멘트 <span class="pos-code">038500</span></td><td class="n">7,360</td><td class="n"><span class="up">+25.4%</span></td><td class="n">1,366억</td><td class="n">7,525 <span class="mk">09:05</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-2.17%</span></td><td class="n"><span class="down">-1.09%</span></td><td class="n"><span class="up">+7.20%</span></td><td class="n"><span class="down">-2.45%</span></td><td class="n"><span class="up">+2.04%</span> <span class="mk">09:15</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>현대건설 <span class="pos-code">000720</span></td><td class="n">91,400</td><td class="n"><span class="up">+8.6%</span></td><td class="n">840억</td><td class="n">93,456 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-0.33%</span></td><td class="n"><span class="down">-0.55%</span></td><td class="n"><span class="up">+2.41%</span></td><td class="n"><span class="down">-0.98%</span></td><td class="n"><span class="">+0.00%</span> <span class="mk">09:05</span></td></tr><tr><td>12-22</td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td><td>한컴위드 <span class="pos-code">054920</span></td><td class="n">8,080</td><td class="n"><span class="up">+25.9%</span></td><td class="n">2,504억</td><td class="n">7,590 <span class="mk">10:00</span></td><td class="n"><b><span class="down">-6.06%</span></b></td><td class="n"><span class="up">+0.87%</span></td><td class="n"><span class="down">-6.06%</span></td><td class="n"><span class="up">+4.95%</span></td><td class="n"><span class="down">-2.35%</span></td><td class="n"><span class="down">-6.06%</span> <span class="mk">10:00</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>하나에어로 <span class="pos-code">271160</span></td><td class="n">8,700</td><td class="n"><span class="up">+23.6%</span></td><td class="n">1,777억</td><td class="n">8,895 <span class="mk">09:05</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-1.84%</span></td><td class="n"><span class="down">-9.08%</span></td><td class="n"><span class="up">+6.67%</span></td><td class="n"><span class="down">-5.98%</span></td><td class="n"><span class="up">+4.93%</span> <span class="mk">09:10</span></td></tr><tr><td>12-21</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>현대차 <span class="pos-code">005380</span></td><td class="n">314,000</td><td class="n"><span class="up">+15.2%</span></td><td class="n">6,677억</td><td class="n">321,065 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="up">+0.96%</span></td><td class="n"><span class="up">+2.07%</span></td><td class="n"><span class="up">+4.30%</span></td><td class="n"><span class="up">+0.64%</span></td><td class="n"><span class="up">+1.05%</span> <span class="mk">09:05</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td><td>현대오토에버 <span class="pos-code">307950</span></td><td class="n">473,500</td><td class="n"><span class="up">+13.7%</span></td><td class="n">1,543억</td><td class="n">472,500 <span class="mk">10:00</span></td><td class="n"><b><span class="down">-0.21%</span></b></td><td class="n"><span class="">+0.00%</span></td><td class="n"><span class="down">-0.21%</span></td><td class="n"><span class="up">+1.06%</span></td><td class="n"><span class="down">-1.58%</span></td><td class="n"><span class="down">-0.21%</span> <span class="mk">10:00</span></td></tr><tr><td>12-20</td><td class="muted" colspan="12">선정 없음</td></tr><tr><td>12-18</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">시가 매도</span></td><td>우리넷 <span class="pos-code">115440</span></td><td class="n">13,880</td><td class="n"><span class="up">+22.2%</span></td><td class="n">953억</td><td class="n">14,770 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+6.41%</span></b></td><td class="n"><span class="up">+6.41%</span></td><td class="n"><span class="up">+21.61%</span></td><td class="n"><span class="up">+28.03%</span></td><td class="n"><span class="up">+10.37%</span></td><td class="n"><span class="up">+8.86%</span> <span class="mk">09:05</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td><td>넥스아이 <span class="pos-code">493410</span></td><td class="n">5,580</td><td class="n"><span class="up">+16.7%</span></td><td class="n">727억</td><td class="n">5,390 <span class="mk">10:00</span></td><td class="n"><b><span class="down">-3.41%</span></b></td><td class="n"><span class="up">+0.36%</span></td><td class="n"><span class="down">-3.41%</span></td><td class="n"><span class="up">+2.15%</span></td><td class="n"><span class="down">-4.66%</span></td><td class="n"><span class="down">-0.18%</span> <span class="mk">09:05</span></td></tr><tr><td>12-17</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>안랩 <span class="pos-code">053800</span></td><td class="n">308,000</td><td class="n"><span class="up">+25.7%</span></td><td class="n">3,820억</td><td class="n">314,930 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-0.49%</span></td><td class="n"><span class="down">-1.79%</span></td><td class="n"><span class="up">+9.58%</span></td><td class="n"><span class="up">+5.52%</span></td><td class="n"><span class="up">+2.40%</span> <span class="mk">09:10</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill gA" style="margin-left:0">✗ 실패</span> <span class="note">10:00 정리</span></td><td>하나에어로 <span class="pos-code">271160</span></td><td class="n">7,450</td><td class="n"><span class="up">+11.4%</span></td><td class="n">858억</td><td class="n">7,220 <span class="mk">10:00</span></td><td class="n"><b><span class="down">-3.09%</span></b></td><td class="n"><span class="down">-1.34%</span></td><td class="n"><span class="down">-3.09%</span></td><td class="n"><span class="down">-1.07%</span></td><td class="n"><span class="down">-4.43%</span></td><td class="n"><span class="down">-3.09%</span> <span class="mk">10:00</span></td></tr><tr><td>12-16</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>미래에셋벤처투자 <span class="pos-code">100790</span></td><td class="n">22,050</td><td class="n"><span class="up">+9.2%</span></td><td class="n">1,870억</td><td class="n">22,546 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-0.68%</span></td><td class="n"><span class="up">+2.27%</span></td><td class="n"><span class="up">+5.90%</span></td><td class="n"><span class="up">+1.13%</span></td><td class="n"><span class="up">+4.39%</span> <span class="mk">09:10</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">시가 매도</span></td><td>SFA반도체 <span class="pos-code">036540</span></td><td class="n">9,650</td><td class="n"><span class="up">+15.6%</span></td><td class="n">1,276억</td><td class="n">10,010 <span class="mk">09:00</span></td><td class="n"><b><span class="up">+3.73%</span></b></td><td class="n"><span class="up">+3.73%</span></td><td class="n"><span class="down">-0.73%</span></td><td class="n"><span class="up">+3.83%</span></td><td class="n"><span class="up">+2.28%</span></td><td class="n"><span class="up">+1.66%</span> <span class="mk">09:05</span></td></tr><tr><td>12-15</td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>코나아이 <span class="pos-code">052400</span></td><td class="n">34,700</td><td class="n"><span class="up">+21.8%</span></td><td class="n">1,221억</td><td class="n">35,480 <span class="mk">09:05</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="up">+1.15%</span></td><td class="n"><span class="up">+3.17%</span></td><td class="n"><span class="up">+9.37%</span></td><td class="n"><span class="down">-1.15%</span></td><td class="n"><span class="up">+0.72%</span> <span class="mk">09:10</span></td></tr><tr style="border-top:0"><td></td><td><span class="pill vgood" style="margin-left:0">✓ 성공</span> <span class="note">+2.25% 도달</span></td><td>인텔리빅스 <span class="pos-code">420610</span></td><td class="n">12,870</td><td class="n"><span class="up">+20.9%</span></td><td class="n">957억</td><td class="n">13,159 <span class="mk">09:15</span></td><td class="n"><b><span class="up">+2.25%</span></b></td><td class="n"><span class="down">-0.23%</span></td><td class="n"><span class="up">+1.71%</span></td><td class="n"><span class="up">+4.12%</span></td><td class="n"><span class="down">-0.31%</span></td><td class="n"><span class="up">+1.52%</span> <span class="mk">09:25</span></td></tr></tbody></table></div>
     <details class="fold" style="margin-top:14px">
       <summary><span class="fold-cap">12-29 강한 종목 9개</span><span class="fold-sub">기준을 넘은 종목 전체 · 거래대금 순</span></summary>
       <div class="tbl-wrap"><table><thead><tr><th>종목</th><th>키움 테마</th><th style="text-align:right">등락률</th><th style="text-align:right">거래대금</th></tr></thead><tbody><tr><td><span class="pill buy">선정</span> 삼성SDI <span class="pos-code">006400</span></td><td>태양광_잉곳/웨이퍼/셀/모듈 · 2차전지_완제품 · 그린카_하이브리드카/전기차</td><td class="n"><span class="up">+11.9%</span></td><td class="n">3,937억</td></tr><tr><td>한화솔루션 <span class="pos-code">009830</span></td><td>태양광_폴리실리콘 · 태양광_잉곳/웨이퍼/셀/모듈 · 태양광_발전/설치/운영 · 2차전지_소재(양극화물질등) · 합성수지</td><td class="n"><span class="up">+19.8%</span></td><td class="n">2,922억</td></tr><tr><td><span class="pill buy">선정</span> KH바텍 <span class="pos-code">060720</span></td><td>휴대폰_케이스/기구물 · 태블릿 PC</td><td class="n"><span class="up">+10.8%</span></td><td class="n">2,555억</td></tr><tr><td><span class="pill skip">상한가 제외</span> 서진시스템 <span class="pos-code">178320</span></td><td>-</td><td class="n"><span class="up">+29.9%</span></td><td class="n">2,351억</td></tr><tr><td>스피어 <span class="pos-code">347700</span></td><td>-</td><td class="n"><span class="up">+22.1%</span></td><td class="n">1,275억</td></tr><tr><td>OCI홀딩스 <span class="pos-code">010060</span></td><td>태양광_폴리실리콘</td><td class="n"><span class="up">+17.8%</span></td><td class="n">1,153억</td></tr><tr><td>HD현대에너지솔루션 <span class="pos-code">322000</span></td><td>-</td><td class="n"><span class="up">+27.0%</span></td><td class="n">1,091억</td></tr><tr><td>한화시스템 <span class="pos-code">272210</span></td><td>-</td><td class="n"><span class="up">+13.1%</span></td><td class="n">1,080억</td></tr><tr><td>알테오젠 <span class="pos-code">196170</span></td><td>-</td><td class="n"><span class="up">+8.4%</span></td><td class="n">1,042억</td></tr></tbody></table></div>
@@ -727,10 +730,710 @@ html{-webkit-text-size-adjust:100%}
     </details>
   </section>
 </div>
+<div class="tab-panel" id="tab-replay" role="tabpanel" hidden>
+<section>
+    <div class="sechead"><h2>대장주 쪽집게 문어</h2><span class="rule"></span>
+      <span class="note">장 시작 뒤 30분 재생 · 최근 12-29 · 2일 · 평일 17:40 갱신</span></div>
+    <p class="sub">09:00~09:30 실제 1분봉을 24초로 줄여, 급등주를 매분 채점하고 한 종목을 고르는 과정을 다시 보여 줍니다.
+      <span class="note">주문은 내지 않습니다 · 채점 규칙은 과거 자료로 검증하지 않았습니다 · 매수 신호가 아닙니다 · 다른 날짜는 화면 안 '기록'에서 고릅니다</span></p>
+    <iframe class="replay-frame" title="대장주 쪽집게 문어 재생 화면" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;대장주 쪽집게 문어&lt;/title&gt;
+&lt;meta name=&quot;claude:search&quot; content=&quot;장 시작 뒤 30분 동안 급등주를 매분 채점해 대장주 한 종목을 고르는 과정을 24초로 다시 보여 주는 재생 화면입니다. 쪽집게 문어가 다리로 점수 높은 종목 카드를 높이 들어 올리고 조건을 벗어난 종목은 땅에 내려놓습니다. 재생, 기록, 규칙 세 화면이 있고 멈춤과 처음부터 단추로 다시 볼 수 있습니다. 주식 리플레이, 주도주 전광판이라고도 부를 수 있습니다.&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;amp;family=Jua&amp;amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{
+  /* 배치: 머리줄 · 왼쪽 무대(쪽집게 문어가 다리로 카드를 들고 있는 밤바다) + 오른쪽 순위판 · 아래 설명줄. 한 화면 앱, 한 가지 테마(해 질 녘 하늘). */
+  --sky-top:#131a3d;
+  --sky-bottom:#2b2557;
+  --ground:#0d1130;
+  --ink:#eef0ff;
+  --ink-soft:#aab0d6;
+  --ink-faint:#737aa8;
+  --glow:#ffc857;          /* 강조: 문어가 고른 카드의 빛 */
+  --up:#ff8279;            /* 오른 값(어두운 바탕) */
+  --down:#7fb0ff;          /* 내린 값(어두운 바탕) */
+  --card:#fbf7ee;
+  --card-ink:#1d2140;
+  --card-up:#d6352b;
+  --card-down:#2563c9;
+  --panel:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.11);
+  --font-display:&quot;Jua&quot;,&quot;IBM Plex Sans KR&quot;,&quot;Malgun Gothic&quot;,sans-serif;
+  --font-body:&quot;IBM Plex Sans KR&quot;,&quot;Malgun Gothic&quot;,&quot;Apple SD Gothic Neo&quot;,system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--sky-top) linear-gradient(180deg,var(--sky-top),var(--sky-bottom)) no-repeat;
+  background-size:100% 100%;
+  color:var(--ink);font-family:var(--font-body);
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+
+/* 머리줄 */
+.top{display:flex;align-items:center;gap:8px 22px;padding:14px 24px 10px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-size:21px;letter-spacing:.01em}
+.tabs{display:flex;gap:2px}
+.tabs button{background:none;border:0;color:var(--ink-soft);font-size:15px;padding:6px 13px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=&quot;true&quot;]{color:var(--glow);background:rgba(255,200,87,.13);font-weight:600}
+.status{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:13px;color:var(--ink-soft)}
+.live{display:inline-flex;gap:7px;align-items:center;color:var(--ink);font-weight:600}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ink-faint)}
+
+/* 가운데 */
+main{min-height:0;padding:0 24px}
+.view[hidden]{display:none}
+.play{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;height:100%}
+.stage{position:relative;min-height:440px;overflow:hidden;border-radius:20px;--cw:130px;--ch:86px;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.55),transparent 60%),
+    radial-gradient(1.2px 1.2px at 31% 9%,rgba(255,255,255,.4),transparent 60%),
+    radial-gradient(1.5px 1.5px at 78% 14%,rgba(255,255,255,.5),transparent 60%),
+    radial-gradient(1.2px 1.2px at 91% 31%,rgba(255,255,255,.35),transparent 60%),
+    radial-gradient(1.2px 1.2px at 66% 42%,rgba(255,255,255,.3),transparent 60%),
+    radial-gradient(1.4px 1.4px at 22% 47%,rgba(255,255,255,.3),transparent 60%);
+}
+.hud{position:absolute;left:6px;top:4px;z-index:6;max-width:46%;pointer-events:none}
+.phase{font-size:18px;font-weight:600}
+.big{font-family:var(--font-display);font-size:clamp(46px,7.4vw,96px);line-height:1;color:var(--glow);
+  font-variant-numeric:tabular-nums;margin:8px 0 6px}
+.sub{font-size:14px;color:var(--ink-soft);line-height:1.5;text-wrap:balance;word-break:keep-all}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.rope{fill:none;stroke:#f0708f;stroke-width:7;stroke-linecap:round;opacity:.95}
+.rope.idle{stroke:#b9537a;opacity:.9}
+.bead{fill:none;stroke:#ffe1e8;stroke-width:3;stroke-linecap:round;stroke-dasharray:.1 18;animation:flow 2.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36.2}}
+.plug{fill:#b9537a}
+#beam{fill:var(--glow);opacity:0;transition:opacity .25s}
+#beam.on{opacity:.13}
+.axis line{stroke:rgba(255,255,255,.10);stroke-dasharray:2 6}
+.axis text{fill:var(--ink-faint);font-size:11px;font-family:var(--font-body)}
+#balloon{position:absolute;left:0;top:0;transform-origin:0 0;z-index:3;will-change:transform}
+#balloon svg{display:block}
+#eyesOpen{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.port{fill:#b53a62}
+.port.lit{fill:var(--glow)}
+
+/* 카드 */
+.card{position:absolute;left:0;top:0;z-index:4;width:var(--cw);height:var(--ch);background:var(--card);color:var(--card-ink);
+  border-radius:12px;padding:7px 9px 6px;box-shadow:0 8px 20px rgba(5,8,30,.45);transform-origin:50% 0;will-change:transform,opacity;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:2px}
+.card::before{content:&quot;&quot;;position:absolute;left:50%;top:-5px;width:18px;height:9px;margin-left:-9px;border-radius:5px;background:var(--glow)}
+.card .nm{font-size:12.5px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.card.long .nm{font-size:10.5px}
+.card .spark{width:100%;height:100%;min-height:0;display:block}
+.card .ln{fill:none;stroke:#2c3566;stroke-width:1.7;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.card .ar{fill:#2c3566;opacity:.09}
+.card .bt{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+.card .pct{font-size:15px;font-weight:700;color:var(--card-up);font-variant-numeric:tabular-nums}
+.card .pct.dn{color:var(--card-down)}
+.card .pt{font-size:11px;color:#5b6184;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card.focus{outline:3px solid var(--glow);box-shadow:0 0 0 7px rgba(255,200,87,.22),0 8px 20px rgba(5,8,30,.45)}
+.card.gone{filter:grayscale(1) brightness(.82)}
+.card.gone::before{background:#8a8fb5}
+.card.pick{z-index:5;outline:3px solid var(--glow);
+  box-shadow:0 0 0 9px rgba(255,200,87,.16),0 0 0 20px rgba(255,200,87,.09),0 0 0 33px rgba(255,200,87,.05),0 10px 26px rgba(5,8,30,.5)}
+.card .why{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:#ffb86b;color:#3a2206;border-radius:999px;
+  padding:3px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;filter:none}
+.small .card{padding:6px 5px 5px;border-radius:9px;grid-template-rows:minmax(0,1fr) auto;gap:0}
+.small .card .spark{display:none}
+.small .card .nm{font-size:10px;align-self:start}
+.small .card.long .nm{font-size:9px}
+.small .card .bt{flex-direction:column;align-items:flex-start;gap:0}
+.small .card .pct{font-size:11.5px;line-height:1.25}
+.small .card .pt{font-size:9px;line-height:1.2}
+.small .hud{max-width:54%}
+.small .sub{font-size:12.5px}
+
+/* 땅 */
+.ground{position:absolute;left:0;right:0;bottom:0;height:70px;background:var(--ground);border-radius:50% 50% 0 0 / 18px 18px 0 0;z-index:1}
+.chips{position:absolute;left:0;right:0;bottom:10px;z-index:2;display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;padding:0 10px}
+.chip{font-size:11.5px;color:var(--ink-soft);background:rgba(255,255,255,.08);border-radius:8px;padding:4px 9px;transition:opacity .4s}
+.chip.up{opacity:0}
+
+/* 순위판 */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 20px 16px;display:flex;flex-direction:column;min-height:0}
+.panel h2{font-size:15px;margin:0 0 14px;font-weight:600;font-variant-numeric:tabular-nums}
+.rows{display:flex;flex-direction:column;gap:13px;flex:1}
+.row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;grid-template-areas:&quot;rk nm pc&quot; &quot;. bar pt&quot;;column-gap:8px;row-gap:6px;align-items:center}
+.row .rk{grid-area:rk;font-size:12.5px;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.row .nm{grid-area:nm;font-size:14.5px;font-weight:500;overflow-wrap:anywhere}
+.row .pc{grid-area:pc;font-size:13.5px;color:var(--up);font-weight:600;font-variant-numeric:tabular-nums}
+.row .pc.dn{color:var(--down)}
+.row .bar{grid-area:bar;height:5px;border-radius:3px;background:rgba(255,255,255,.10);overflow:hidden}
+.row .bar i{display:block;height:100%;width:0;background:#9aa2d8;border-radius:3px;transition:width .5s}
+.row .pt{grid-area:pt;font-size:12px;color:var(--ink-soft);text-align:right;min-width:40px;font-variant-numeric:tabular-nums}
+.row.first .nm{font-weight:700}
+.row.first .rk{color:var(--glow)}
+.row.first .bar i{background:var(--glow)}
+.empty{font-size:13.5px;color:var(--ink-soft)}
+.note{font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin:16px 0 0;word-break:keep-all}
+
+/* 기록 · 규칙 */
+.doc{max-width:900px;padding:8px 0 24px;height:100%;overflow:auto}
+.doc h2{font-family:var(--font-display);font-size:24px;font-weight:400;margin:6px 0 6px}
+.doc p{font-size:14.5px;line-height:1.7;color:var(--ink-soft);margin:6px 0;max-width:68ch;word-break:keep-all}
+.tablewrap{overflow-x:auto;margin:14px 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-size:12.5px;color:var(--ink-faint);font-weight:500}
+tr:last-child td{border-bottom:0}
+td .s{color:var(--ink-soft);font-size:12.5px}
+td .u{color:var(--up)} td .d{color:var(--down)}
+.rules{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px 18px;margin:16px 0;max-width:820px}
+.rules dt{color:var(--glow);font-weight:600;font-size:14.5px}
+.rules dd{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink);word-break:keep-all}
+.rules dd small{display:block;color:var(--ink-soft);font-size:13px;margin-top:2px}
+
+/* 아래 설명줄 */
+.foot{display:flex;align-items:center;gap:10px 16px;padding:12px 24px 16px;flex-wrap:wrap}
+.foot p{margin:0;font-size:13px;color:var(--ink-soft);flex:1;min-width:240px;line-height:1.55;word-break:keep-all}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:600;border-radius:999px;padding:10px 20px;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
+.btn.primary{background:var(--glow);color:#2a1d00;border-color:transparent}
+.btn.mini{font-size:13px;padding:6px 14px}
+
+@media (max-width:860px){
+  html,body{height:auto;min-height:100%}
+  body{display:block}
+  .top{padding:12px 16px 8px}
+  main{padding:0 16px}
+  .play{grid-template-columns:minmax(0,1fr);height:auto}
+  .stage{height:540px}
+  .doc{height:auto}
+  .foot{padding:12px 16px 18px}
+  .rules{grid-template-columns:minmax(0,1fr);gap:4px 0}
+  .rules dd{margin-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bead,#eyesOpen{animation:none}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class=&quot;top&quot;&gt;
+  &lt;div class=&quot;brand&quot;&gt;대장주 쪽집게 문어&lt;/div&gt;
+  &lt;div class=&quot;tabs&quot; role=&quot;tablist&quot; aria-label=&quot;화면&quot;&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-play&quot; aria-selected=&quot;true&quot; aria-controls=&quot;view-play&quot;&gt;재생&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-log&quot; aria-selected=&quot;false&quot; aria-controls=&quot;view-log&quot;&gt;기록&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-rule&quot; aria-selected=&quot;false&quot; aria-controls=&quot;view-rule&quot;&gt;규칙&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;status&quot;&gt;&lt;span id=&quot;dayLabel&quot;&gt;&lt;/span&gt;&lt;span class=&quot;live&quot;&gt;&lt;i&gt;&lt;/i&gt;실전 꺼짐 · 주문 없음&lt;/span&gt;&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section class=&quot;view play&quot; id=&quot;view-play&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-play&quot;&gt;
+    &lt;div class=&quot;stage&quot; id=&quot;stage&quot;&gt;
+      &lt;div class=&quot;hud&quot; aria-live=&quot;off&quot;&gt;
+        &lt;div class=&quot;phase&quot; id=&quot;phase&quot;&gt;대장주를 찾는 중&lt;/div&gt;
+        &lt;div class=&quot;big&quot; id=&quot;big&quot;&gt;30:00&lt;/div&gt;
+        &lt;div class=&quot;sub&quot; id=&quot;sub&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ground&quot; id=&quot;ground&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;chips&quot; id=&quot;chips&quot;&gt;&lt;/div&gt;
+      &lt;svg id=&quot;wires&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;g class=&quot;axis&quot; id=&quot;axis&quot;&gt;&lt;/g&gt;
+        &lt;polygon id=&quot;beam&quot;&gt;&lt;/polygon&gt;
+        &lt;g id=&quot;ropes&quot;&gt;&lt;/g&gt;
+      &lt;/svg&gt;
+      &lt;div id=&quot;balloon&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 210 200&quot; width=&quot;210&quot; height=&quot;200&quot;&gt;
+          &lt;defs&gt;
+            &lt;linearGradient id=&quot;env&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;&gt;
+              &lt;stop offset=&quot;0&quot; stop-color=&quot;#ffa9b8&quot;&gt;&lt;/stop&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#e2507a&quot;&gt;&lt;/stop&gt;
+            &lt;/linearGradient&gt;
+          &lt;/defs&gt;
+          &lt;path d=&quot;M105 8C56 8 28 46 28 90c0 26 8 44 14 60-6 16-4 34 6 46h114c10-12 12-30 6-46 6-16 14-34 14-60C182 46 154 8 105 8Z&quot; fill=&quot;url(#env)&quot;&gt;&lt;/path&gt;
+          &lt;ellipse cx=&quot;76&quot; cy=&quot;42&quot; rx=&quot;24&quot; ry=&quot;11&quot; fill=&quot;#fff&quot; opacity=&quot;.24&quot; transform=&quot;rotate(-28 76 42)&quot;&gt;&lt;/ellipse&gt;
+          &lt;circle cx=&quot;140&quot; cy=&quot;36&quot; r=&quot;6&quot; fill=&quot;#c23c66&quot; opacity=&quot;.3&quot;&gt;&lt;/circle&gt;
+          &lt;circle cx=&quot;156&quot; cy=&quot;54&quot; r=&quot;4&quot; fill=&quot;#c23c66&quot; opacity=&quot;.3&quot;&gt;&lt;/circle&gt;
+          &lt;circle cx=&quot;128&quot; cy=&quot;24&quot; r=&quot;3.2&quot; fill=&quot;#c23c66&quot; opacity=&quot;.3&quot;&gt;&lt;/circle&gt;
+          &lt;ellipse cx=&quot;56&quot; cy=&quot;124&quot; rx=&quot;10&quot; ry=&quot;6&quot; fill=&quot;#ff5d6c&quot; opacity=&quot;.5&quot;&gt;&lt;/ellipse&gt;
+          &lt;ellipse cx=&quot;154&quot; cy=&quot;124&quot; rx=&quot;10&quot; ry=&quot;6&quot; fill=&quot;#ff5d6c&quot; opacity=&quot;.5&quot;&gt;&lt;/ellipse&gt;
+          &lt;g id=&quot;eyesOpen&quot;&gt;
+            &lt;circle cx=&quot;80&quot; cy=&quot;98&quot; r=&quot;15&quot; fill=&quot;#fff&quot;&gt;&lt;/circle&gt;&lt;circle cx=&quot;130&quot; cy=&quot;98&quot; r=&quot;15&quot; fill=&quot;#fff&quot;&gt;&lt;/circle&gt;
+            &lt;circle cx=&quot;82&quot; cy=&quot;100&quot; r=&quot;8&quot; fill=&quot;#1d2140&quot;&gt;&lt;/circle&gt;&lt;circle cx=&quot;128&quot; cy=&quot;100&quot; r=&quot;8&quot; fill=&quot;#1d2140&quot;&gt;&lt;/circle&gt;
+            &lt;circle cx=&quot;85&quot; cy=&quot;96.5&quot; r=&quot;2.8&quot; fill=&quot;#fff&quot;&gt;&lt;/circle&gt;&lt;circle cx=&quot;131&quot; cy=&quot;96.5&quot; r=&quot;2.8&quot; fill=&quot;#fff&quot;&gt;&lt;/circle&gt;
+          &lt;/g&gt;
+          &lt;g id=&quot;eyesHappy&quot; style=&quot;display:none&quot; fill=&quot;none&quot; stroke=&quot;#1d2140&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot;&gt;
+            &lt;path d=&quot;M69 104q11-16 22 0&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M119 104q11-16 22 0&quot;&gt;&lt;/path&gt;
+          &lt;/g&gt;
+          &lt;path id=&quot;mouth&quot; d=&quot;M96 126q9 8 18 0&quot; fill=&quot;none&quot; stroke=&quot;#1d2140&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;&gt;&lt;/path&gt;
+          &lt;path d=&quot;M44 152c20 8 102 8 122 0&quot; fill=&quot;none&quot; stroke=&quot;#c23c66&quot; stroke-opacity=&quot;.4&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot;&gt;&lt;/path&gt;
+          &lt;g id=&quot;ports&quot;&gt;&lt;/g&gt;
+        &lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;cards&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;aside class=&quot;panel&quot; aria-label=&quot;순위&quot;&gt;
+      &lt;h2 id=&quot;panelTitle&quot;&gt;9:00 순위&lt;/h2&gt;
+      &lt;div class=&quot;rows&quot; id=&quot;rows&quot;&gt;&lt;/div&gt;
+      &lt;p class=&quot;note&quot; id=&quot;panelNote&quot;&gt;&lt;/p&gt;
+    &lt;/aside&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;view doc&quot; id=&quot;view-log&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-log&quot; hidden&gt;
+    &lt;h2&gt;날짜별 기록&lt;/h2&gt;
+    &lt;p&gt;그날 9시 30분에 고른 종목과 그 뒤 값입니다. 지난 기록일 뿐 매수 신호가 아닙니다.&lt;/p&gt;
+    &lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;날짜&lt;/th&gt;&lt;th&gt;대장주&lt;/th&gt;&lt;th&gt;9:30 가격&lt;/th&gt;&lt;th&gt;그 뒤 장중 고가&lt;/th&gt;&lt;th&gt;정규장 종가&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody id=&quot;logBody&quot;&gt;&lt;/tbody&gt;
+    &lt;/table&gt;&lt;/div&gt;
+    &lt;p&gt;9:30 가격은 9시 29분 봉의 마지막 값입니다. 고가와 종가 옆 숫자는 9:30 가격 대비 등락률이고 수수료와 세금은 넣지 않았습니다.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;view doc&quot; id=&quot;view-rule&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-rule&quot; hidden&gt;
+    &lt;h2&gt;채점 규칙&lt;/h2&gt;
+    &lt;p&gt;장 시작 뒤 30분 동안 급등주를 매분 채점해 한 종목을 고르는 과정을 24초로 다시 보여 줍니다.&lt;/p&gt;
+    &lt;dl class=&quot;rules&quot;&gt;
+      &lt;dt&gt;대상 종목&lt;/dt&gt;
+      &lt;dd&gt;그날 9:00~9:29에 상승률이 5~25% 안에 있던 동안 거래된 금액이 큰 순서로 고른 종목입니다.
+        &lt;small id=&quot;ruleCount&quot;&gt;&lt;/small&gt;&lt;/dd&gt;
+      &lt;dt&gt;후보 조건&lt;/dt&gt;
+      &lt;dd&gt;전일 종가 대비 상승률 5~25%. 벗어나면 그 분에는 카드를 내려놓고, 다시 들어오면 다시 듭니다.&lt;/dd&gt;
+      &lt;dt&gt;점수&lt;/dt&gt;
+      &lt;dd&gt;거래대금 40점 + 상승률 30점 + 버티는 힘 30점, 합쳐서 100점 만점입니다.
+        &lt;small&gt;거래대금: 9:00부터 그 분까지 쌓인 금액을 후보 가운데 가장 큰 값과 견줍니다.&lt;/small&gt;
+        &lt;small&gt;상승률: +5%에서 0점, +20% 이상이면 만점입니다.&lt;/small&gt;
+        &lt;small&gt;버티는 힘: 장중 고가까지 오른 폭 가운데 지금 지키고 있는 비율입니다.&lt;/small&gt;&lt;/dd&gt;
+      &lt;dt&gt;카드&lt;/dt&gt;
+      &lt;dd&gt;점수 상위 6종목만 쪽집게 문어가 다리로 듭니다. 카드가 높이 뜰수록 점수가 높습니다.&lt;/dd&gt;
+      &lt;dt&gt;대장주&lt;/dt&gt;
+      &lt;dd&gt;9시 30분에 카드를 든 종목 가운데 점수가 가장 높은 한 종목입니다.&lt;/dd&gt;
+      &lt;dt&gt;주문&lt;/dt&gt;
+      &lt;dd&gt;내지 않습니다. 실전은 꺼져 있고 이 화면은 지난 분봉을 다시 보여 주기만 합니다.&lt;/dd&gt;
+      &lt;dt&gt;한계&lt;/dt&gt;
+      &lt;dd&gt;점수 규칙은 과거 자료로 검증하지 않았습니다. 거래대금은 한국거래소 1분봉의 가격과 거래량으로 계산한 근삿값입니다.
+        &lt;small&gt;대상 종목을 추릴 때 그날 하루 거래대금 100억 원 이상인 종목만 먼저 봤습니다. 9시 30분에는 알 수 없던 값이 여기에 조금 섞입니다.&lt;/small&gt;
+        &lt;small&gt;일봉 자료가 아직 없는 새 상장 종목은 대상에 들어오지 못합니다.&lt;/small&gt;&lt;/dd&gt;
+    &lt;/dl&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer class=&quot;foot&quot;&gt;
+  &lt;p id=&quot;footText&quot;&gt;&lt;/p&gt;
+  &lt;div class=&quot;btns&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;btnSound&quot; aria-pressed=&quot;false&quot;&gt;소리 켜기&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;btnPause&quot;&gt;멈춤&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn primary&quot; id=&quot;btnRestart&quot;&gt;처음부터&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;
+
+&lt;script&gt;
+const DAYS = [{&quot;day&quot;:&quot;2026-12-28&quot;,&quot;label&quot;:&quot;2026년 12월 28일&quot;,&quot;n&quot;:11,&quot;prefilter&quot;:77,&quot;inband&quot;:43,&quot;note&quot;:&quot;끝까지 카드를 든 종목은 6종목입니다.&quot;,&quot;pick&quot;:{&quot;code&quot;:&quot;229640&quot;,&quot;name&quot;:&quot;LS에코에너지&quot;,&quot;score&quot;:90,&quot;chg&quot;:17.33,&quot;px930&quot;:52800.0,&quot;close&quot;:54800.0,&quot;after_hi&quot;:56300.0,&quot;after_hi_tm&quot;:&quot;1407&quot;,&quot;ret_close&quot;:3.79,&quot;ret_hi&quot;:6.63,&quot;close_matches_bar&quot;:true},&quot;stocks&quot;:[{&quot;code&quot;:&quot;229640&quot;,&quot;name&quot;:&quot;LS에코에너지&quot;,&quot;prev&quot;:45000.0,&quot;px&quot;:[null,null,51900.0,52900.0,52800.0,52700.0,52400.0,52400.0,52800.0,51500.0,50800.0,50700.0,50500.0,50700.0,50400.0,51300.0,52800.0,53800.0,53300.0,52800.0,53400.0,53500.0,53300.0,53000.0,53100.0,52700.0,52900.0,53100.0,53050.0,52800.0],&quot;chg&quot;:[null,null,15.33,17.56,17.33,17.11,16.44,16.44,17.33,14.44,12.89,12.67,12.22,12.67,12.0,14.0,17.33,19.56,18.44,17.33,18.67,18.89,18.44,17.78,18.0,17.11,17.56,18.0,17.89,17.33],&quot;cum&quot;:[0.0,0.0,37.5,84.8,117.9,137.0,152.3,166.5,181.6,213.6,228.9,238.2,249.1,256.9,262.2,276.4,302.7,380.0,414.5,435.6,449.5,464.4,475.1,485.7,497.4,508.1,520.5,529.8,533.5,537.5],&quot;score&quot;:[0,0,82,95,93,92,89,89,93,82,76,74,74,76,73,80,93,98,94,90,95,96,94,92,93,90,91,93,92,90],&quot;st&quot;:[&quot;wait&quot;,&quot;wait&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;]},{&quot;code&quot;:&quot;053300&quot;,&quot;name&quot;:&quot;한국정보인증&quot;,&quot;prev&quot;:9910.0,&quot;px&quot;:[9960.0,9930.0,9900.0,9860.0,9990.0,10130.0,10890.0,11210.0,11210.0,11540.0,11480.0,11480.0,11260.0,11060.0,11090.0,10770.0,11000.0,11030.0,11130.0,10820.0,10710.0,10680.0,10600.0,10580.0,10630.0,10705.0,10650.0,10600.0,10530.0,10710.0],&quot;chg&quot;:[0.5,0.2,-0.1,-0.5,0.81,2.22,9.89,13.12,13.12,16.45,15.84,15.84,13.62,11.6,11.91,8.68,11.0,11.3,12.31,9.18,8.07,7.77,6.96,6.76,7.27,8.02,7.47,6.96,6.26,8.07],&quot;cum&quot;:[8.9,13.1,16.0,19.8,21.3,24.7,36.4,46.4,46.4,90.3,141.0,171.2,192.9,213.2,227.0,246.2,259.2,265.9,278.4,292.1,303.9,309.6,320.6,327.6,332.1,336.7,340.3,345.0,349.0,353.2],&quot;score&quot;:[0,0,0,0,0,0,59,67,66,78,79,79,75,69,70,59,67,64,67,56,52,51,48,47,49,52,49,48,45,52],&quot;st&quot;:[&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;]},{&quot;code&quot;:&quot;060720&quot;,&quot;name&quot;:&quot;KH바텍&quot;,&quot;prev&quot;:16270.0,&quot;px&quot;:[16320.0,16240.0,16210.0,16200.0,16400.0,16750.0,16930.0,16960.0,17070.0,17020.0,17180.0,17470.0,17550.0,17500.0,17520.0,17450.0,17350.0,17390.0,17450.0,17400.0,17500.0,17490.0,17700.0,17980.0,18080.0,18080.0,18450.0,18500.0,18610.0,19200.0],&quot;chg&quot;:[0.31,-0.18,-0.37,-0.43,0.8,2.95,4.06,4.24,4.92,4.61,5.59,7.38,7.87,7.56,7.68,7.25,6.64,6.88,7.25,6.95,7.56,7.5,8.79,10.51,11.12,11.12,13.4,13.71,14.38,18.01],&quot;cum&quot;:[3.7,6.4,8.2,9.3,10.0,14.0,19.9,28.8,33.0,39.3,43.9,53.3,63.5,72.5,78.5,82.8,87.0,89.5,92.9,95.8,102.1,105.6,116.7,133.8,145.4,145.4,172.1,198.8,225.7,273.1],&quot;score&quot;:[0,0,0,0,0,0,0,0,0,0,49,52,56,54,55,53,49,48,50,48,52,52,57,62,64,64,70,72,74,85],&quot;st&quot;:[&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;]},{&quot;code&quot;:&quot;067920&quot;,&quot;name&quot;:&quot;이글루&quot;,&quot;prev&quot;:13310.0,&quot;px&quot;:[13920.0,13580.0,13330.0,13350.0,13840.0,14090.0,14340.0,14700.0,14840.0,14840.0,15150.0,15500.0,14980.0,14720.0,14950.0,15520.0,15880.0,15410.0,15440.0,15870.0,15710.0,15800.0,15830.0,16050.0,16310.0,16340.0,16340.0,16070.0,15840.0,15890.0],&quot;chg&quot;:[4.58,2.03,0.15,0.3,3.98,5.86,7.74,10.44,11.5,11.5,13.82,16.45,12.55,10.59,12.32,16.6,19.31,15.78,16.0,19.23,18.03,18.71,18.93,20.59,22.54,22.76,22.76,20.74,19.01,19.38],&quot;cum&quot;:[8.8,16.1,19.3,21.7,23.8,28.2,33.1,42.6,52.7,52.7,63.8,77.8,89.4,98.0,100.7,114.3,137.3,151.1,156.8,163.8,170.3,182.2,192.4,203.7,213.3,219.3,219.3,227.3,234.2,239.6],&quot;score&quot;:[0,0,0,0,0,47,54,60,65,63,68,75,61,55,61,78,82,68,68,79,75,78,79,84,86,86,86,84,80,81],&quot;st&quot;:[&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;]},{&quot;code&quot;:&quot;273940&quot;,&quot;name&quot;:&quot;데스틴파워&quot;,&quot;prev&quot;:8620.0,&quot;px&quot;:[9080.0,9160.0,9000.0,9290.0,9200.0,9130.0,9390.0,9220.0,9130.0,9200.0,9160.0,9070.0,9080.0,9110.0,9150.0,9230.0,9210.0,9160.0,9190.0,9220.0,9260.0,9140.0,9210.0,9140.0,9160.0,9130.0,9140.0,9110.0,9100.0,9160.0],&quot;chg&quot;:[5.34,6.26,4.41,7.77,6.73,5.92,8.93,6.96,5.92,6.73,6.26,5.22,5.34,5.68,6.15,7.08,6.84,6.26,6.61,6.96,7.42,6.03,6.84,6.03,6.26,5.92,6.03,5.68,5.57,6.26],&quot;cum&quot;:[20.8,33.0,40.3,58.3,67.9,89.0,119.0,135.5,150.1,155.1,159.3,165.4,169.5,171.5,174.9,178.0,182.5,183.8,185.5,187.1,191.2,194.1,195.9,197.0,197.8,200.3,203.4,204.5,205.2,207.3],&quot;score&quot;:[56,56,0,67,58,54,68,59,54,56,53,46,48,50,52,56,53,47,48,49,51,44,48,44,45,43,43,42,41,44],&quot;st&quot;:[&quot;card&quot;,&quot;card&quot;,&quot;below&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;]},{&quot;code&quot;:&quot;038290&quot;,&quot;name&quot;:&quot;마크로젠&quot;,&quot;prev&quot;:19460.0,&quot;px&quot;:[21050.0,20800.0,20850.0,20550.0,20700.0,20650.0,20850.0,21000.0,20850.0,20950.0,21400.0,22100.0,22050.0,22450.0,22400.0,22000.0,21850.0,21900.0,21900.0,21850.0,21850.0,22000.0,21950.0,22150.0,22200.0,22300.0,22300.0,22400.0,22150.0,22050.0],&quot;chg&quot;:[8.17,6.89,7.14,5.6,6.37,6.12,7.14,7.91,7.14,7.66,9.97,13.57,13.31,15.36,15.11,13.05,12.28,12.54,12.54,12.28,12.28,13.05,12.8,13.82,14.08,14.59,14.59,15.11,13.82,13.31],&quot;cum&quot;:[24.9,34.6,39.6,42.9,46.1,47.8,50.8,52.9,59.2,61.7,73.4,98.8,105.5,116.8,122.9,128.4,130.5,134.0,137.0,138.7,139.8,141.4,142.0,145.3,148.2,150.9,153.0,155.3,157.0,158.1],&quot;score&quot;:[68,53,63,50,50,48,53,57,53,54,63,71,70,76,76,68,64,62,61,60,60,62,61,65,66,68,68,70,65,63],&quot;st&quot;:[&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;]},{&quot;code&quot;:&quot;468530&quot;,&quot;name&quot;:&quot;프로티나&quot;,&quot;prev&quot;:95400.0,&quot;px&quot;:[99400.0,99000.0,100600.0,99200.0,101200.0,102100.0,102500.0,102600.0,104000.0,103800.0,103200.0,103900.0,104900.0,104900.0,105400.0,104400.0,104800.0,104700.0,103500.0,102500.0,102600.0,103500.0,104100.0,104200.0,104300.0,104700.0,104200.0,104300.0,103900.0,104300.0],&quot;chg&quot;:[4.19,3.77,5.45,3.98,6.08,7.02,7.44,7.55,9.01,8.81,8.18,8.91,9.96,9.96,10.48,9.43,9.85,9.75,8.49,7.44,7.55,8.49,9.12,9.22,9.33,9.75,9.22,9.33,8.91,9.33],&quot;cum&quot;:[4.9,6.7,10.3,14.9,16.7,25.0,35.0,47.7,59.1,71.0,82.7,89.1,96.8,108.5,119.6,125.3,129.6,132.6,137.1,141.9,144.7,148.2,151.2,152.7,154.1,156.1,157.5,159.6,161.5,163.6],&quot;score&quot;:[0,0,46,0,47,50,50,53,61,57,55,58,65,64,67,62,63,60,53,48,49,53,56,56,57,58,56,56,54,56],&quot;st&quot;:[&quot;below&quot;,&quot;below&quot;,&quot;card&quot;,&quot;below&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;]},{&quot;code&quot;:&quot;212560&quot;,&quot;name&quot;:&quot;네오오토&quot;,&quot;prev&quot;:16450.0,&quot;px&quot;:[16660.0,17000.0,17770.0,17800.0,17990.0,18320.0,18320.0,19040.0,19730.0,19400.0,18950.0,19010.0,18600.0,18510.0,18630.0,18320.0,18130.0,18330.0,18030.0,17930.0,17720.0,17760.0,17650.0,17570.0,17390.0,17110.0,17110.0,17570.0,17315.0,17440.0],&quot;chg&quot;:[1.28,3.34,8.02,8.21,9.36,11.37,11.37,15.74,19.94,17.93,15.2,15.56,13.07,12.52,13.25,11.37,10.21,11.43,9.6,9.0,7.72,7.96,7.29,6.81,5.71,4.01,4.01,6.81,5.26,6.02],&quot;cum&quot;:[4.2,8.1,19.0,26.8,34.9,41.6,41.6,54.0,78.2,90.1,96.8,101.2,106.3,110.8,113.0,115.7,118.5,120.0,122.3,126.8,128.7,129.9,132.6,134.5,138.0,140.0,140.0,142.1,146.8,147.7],&quot;score&quot;:[0,0,56,56,60,65,64,70,85,78,68,68,61,59,62,55,50,52,45,43,38,39,36,34,31,0,0,34,29,32],&quot;st&quot;:[&quot;below&quot;,&quot;below&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;below&quot;,&quot;below&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;]},{&quot;code&quot;:&quot;0015S0&quot;,&quot;name&quot;:&quot;페스카로&quot;,&quot;prev&quot;:10460.0,&quot;px&quot;:[11580.0,11690.0,11320.0,11090.0,11000.0,11050.0,11170.0,11380.0,11320.0,11370.0,11450.0,11350.0,11450.0,11450.0,11310.0,11240.0,11300.0,11250.0,11200.0,11120.0,11230.0,11280.0,11390.0,11410.0,11370.0,11330.0,11330.0,11240.0,11230.0,11200.0],&quot;chg&quot;:[10.71,11.76,8.22,6.02,5.16,5.64,6.79,8.8,8.22,8.7,9.46,8.51,9.46,9.46,8.13,7.46,8.03,7.55,7.07,6.31,7.36,7.84,8.89,9.08,8.7,8.32,8.32,7.46,7.36,7.07],&quot;cum&quot;:[22.9,42.1,58.7,66.1,71.0,74.5,76.7,82.6,87.0,88.8,93.6,95.7,97.2,98.6,100.1,102.2,103.1,103.7,104.6,105.8,106.7,107.6,108.5,110.4,110.8,111.1,111.6,112.8,113.3,113.9],&quot;score&quot;:[70,68,64,50,43,43,47,55,52,52,55,49,54,54,49,45,47,42,40,36,40,42,46,47,45,43,43,40,39,38],&quot;st&quot;:[&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;]},{&quot;code&quot;:&quot;328130&quot;,&quot;name&quot;:&quot;루닛&quot;,&quot;prev&quot;:13800.0,&quot;px&quot;:[14160.0,14230.0,13970.0,13970.0,14030.0,14230.0,14280.0,14320.0,14400.0,14320.0,14350.0,14360.0,14360.0,14520.0,14570.0,14610.0,14575.0,14670.0,14740.0,14700.0,14740.0,14870.0,14900.0,14870.0,14950.0,15030.0,15040.0,15280.0,15160.0,15340.0],&quot;chg&quot;:[2.61,3.12,1.23,1.23,1.67,3.12,3.48,3.77,4.35,3.77,3.99,4.06,4.06,5.22,5.58,5.87,5.62,6.3,6.81,6.52,6.81,7.75,7.97,7.75,8.33,8.91,8.99,10.72,9.86,11.16],&quot;cum&quot;:[8.0,14.3,20.2,24.6,26.9,29.0,34.1,37.8,40.8,42.3,45.2,46.7,47.9,52.3,57.2,63.9,66.3,70.0,75.4,78.9,82.2,91.4,95.4,101.4,110.7,114.2,118.8,130.3,146.5,155.7],&quot;score&quot;:[0,0,0,0,0,0,0,0,0,0,0,0,0,48,49,49,47,50,50,48,50,52,53,51,52,56,56,61,57,64],&quot;st&quot;:[&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;]},{&quot;code&quot;:&quot;263860&quot;,&quot;name&quot;:&quot;지니언스&quot;,&quot;prev&quot;:75000.0,&quot;px&quot;:[79100.0,78900.0,77500.0,73200.0,74700.0,76200.0,77700.0,78400.0,76600.0,76500.0,77900.0,79000.0,78600.0,78500.0,77400.0,76500.0,76500.0,76600.0,77000.0,77000.0,77300.0,77200.0,77700.0,77800.0,78200.0,78300.0,78000.0,77400.0,76800.0,77400.0],&quot;chg&quot;:[5.47,5.2,3.33,-2.4,-0.4,1.6,3.6,4.53,2.13,2.0,3.87,5.33,4.8,4.67,3.2,2.0,2.0,2.13,2.67,2.67,3.07,2.93,3.6,3.73,4.27,4.4,4.0,3.2,2.4,3.2],&quot;cum&quot;:[37.5,88.7,113.0,146.5,165.7,186.9,198.7,216.0,233.1,241.6,250.3,266.3,283.1,293.8,301.5,309.4,319.2,324.4,331.9,336.7,340.7,346.1,349.7,355.6,361.9,369.5,376.8,381.4,386.7,391.1],&quot;score&quot;:[70,61,0,0,0,0,0,0,0,0,0,62,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],&quot;st&quot;:[&quot;card&quot;,&quot;card&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;card&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;]}]},{&quot;day&quot;:&quot;2026-12-29&quot;,&quot;label&quot;:&quot;2026년 12월 29일&quot;,&quot;n&quot;:11,&quot;prefilter&quot;:130,&quot;inband&quot;:52,&quot;note&quot;:&quot;끝까지 카드를 든 종목은 6종목입니다.&quot;,&quot;pick&quot;:{&quot;code&quot;:&quot;178320&quot;,&quot;name&quot;:&quot;서진시스템&quot;,&quot;score&quot;:81,&quot;chg&quot;:16.82,&quot;px930&quot;:31600.0,&quot;close&quot;:35150.0,&quot;after_hi&quot;:35150.0,&quot;after_hi_tm&quot;:&quot;1346&quot;,&quot;ret_close&quot;:11.23,&quot;ret_hi&quot;:11.23,&quot;close_matches_bar&quot;:true},&quot;stocks&quot;:[{&quot;code&quot;:&quot;356680&quot;,&quot;name&quot;:&quot;엑스게이트&quot;,&quot;prev&quot;:26600.0,&quot;px&quot;:[27050.0,27400.0,27350.0,28000.0,28000.0,28100.0,28000.0,28050.0,28400.0,28600.0,28600.0,28900.0,28900.0,29200.0,29400.0,29350.0,30050.0,30450.0,30250.0,30100.0,30300.0,29750.0,29300.0,29250.0,29400.0,28750.0,29250.0,28800.0,28450.0,28600.0],&quot;chg&quot;:[1.69,3.01,2.82,5.26,5.26,5.64,5.26,5.45,6.77,7.52,7.52,8.65,8.65,9.77,10.53,10.34,12.97,14.47,13.72,13.16,13.91,11.84,10.15,9.96,10.53,8.08,9.96,8.27,6.95,7.52],&quot;cum&quot;:[31.4,64.9,78.9,112.3,137.4,152.7,174.8,185.5,205.0,238.2,259.1,285.2,285.2,323.6,375.5,403.6,475.2,534.2,578.7,605.6,675.7,712.4,739.0,765.1,787.7,826.8,845.3,861.1,885.2,895.9],&quot;score&quot;:[0,0,0,69,65,49,46,47,54,54,54,60,59,62,62,62,72,76,74,82,86,77,71,70,72,62,70,63,58,60],&quot;st&quot;:[&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;]},{&quot;code&quot;:&quot;053800&quot;,&quot;name&quot;:&quot;안랩&quot;,&quot;prev&quot;:410000.0,&quot;px&quot;:[412000.0,420000.0,416500.0,421500.0,429500.0,430500.0,433500.0,437000.0,438500.0,437500.0,433500.0,440000.0,439000.0,435000.0,437500.0,436000.0,435500.0,433000.0,434500.0,428250.0,420000.0,418500.0,411000.0,417500.0,414500.0,416000.0,421000.0,418500.0,413500.0,412500.0],&quot;chg&quot;:[0.49,2.44,1.59,2.8,4.76,5.0,5.73,6.59,6.95,6.71,5.73,7.32,7.07,6.1,6.71,6.34,6.22,5.61,5.98,4.45,2.44,2.07,0.24,1.83,1.1,1.46,2.68,2.07,0.85,0.61],&quot;cum&quot;:[73.5,188.8,283.0,316.4,409.5,488.2,569.6,628.4,714.7,798.2,854.6,898.3,972.9,1009.4,1026.5,1048.0,1069.1,1112.9,1139.9,1177.2,1256.6,1347.2,1427.1,1479.5,1534.1,1561.3,1599.3,1634.4,1683.0,1723.8],&quot;score&quot;:[0,0,0,0,0,69,66,72,71,68,63,72,70,65,68,66,65,62,64,0,0,0,0,0,0,0,0,0,0,0],&quot;st&quot;:[&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;]},{&quot;code&quot;:&quot;006400&quot;,&quot;name&quot;:&quot;삼성SDI&quot;,&quot;prev&quot;:420500.0,&quot;px&quot;:[434500.0,435500.0,436000.0,435500.0,438500.0,438500.0,440500.0,442500.0,442000.0,443000.0,445500.0,444500.0,444000.0,444000.0,443500.0,443500.0,447000.0,448000.0,448000.0,449000.0,449000.0,450500.0,449500.0,448500.0,449500.0,450500.0,448000.0,447000.0,445500.0,446000.0],&quot;chg&quot;:[3.33,3.57,3.69,3.57,4.28,4.28,4.76,5.23,5.11,5.35,5.95,5.71,5.59,5.59,5.47,5.47,6.3,6.54,6.54,6.78,6.78,7.13,6.9,6.66,6.9,7.13,6.54,6.3,5.95,6.06],&quot;cum&quot;:[76.1,116.5,136.4,149.7,183.7,204.2,239.5,269.4,286.1,315.0,390.8,403.8,416.1,435.9,454.2,465.5,523.0,581.7,601.5,641.7,654.4,699.0,712.1,722.7,762.4,786.0,802.7,820.1,849.0,861.5],&quot;score&quot;:[0,0,0,0,0,0,0,56,54,55,58,56,54,55,54,54,60,61,61,73,72,73,72,70,72,73,69,68,66,66],&quot;st&quot;:[&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;]},{&quot;code&quot;:&quot;178320&quot;,&quot;name&quot;:&quot;서진시스템&quot;,&quot;prev&quot;:27050.0,&quot;px&quot;:[28950.0,29800.0,29600.0,29650.0,30150.0,30200.0,30300.0,30500.0,30400.0,30300.0,30150.0,30450.0,30400.0,30450.0,30500.0,30650.0,30750.0,30700.0,30900.0,31250.0,31150.0,31150.0,31300.0,31300.0,31400.0,31550.0,31450.0,31650.0,31400.0,31600.0],&quot;chg&quot;:[7.02,10.17,9.43,9.61,11.46,11.65,12.01,12.75,12.38,12.01,11.46,12.57,12.38,12.57,12.75,13.31,13.68,13.49,14.23,15.53,15.16,15.16,15.71,15.71,16.08,16.64,16.27,17.01,16.08,16.82],&quot;cum&quot;:[27.4,52.9,66.6,82.9,112.4,130.7,147.8,169.4,180.3,192.7,203.2,213.9,222.7,236.8,241.7,253.1,270.3,276.4,286.1,307.6,320.3,325.6,340.4,340.4,353.7,376.9,395.3,410.3,418.0,433.6],&quot;score&quot;:[65,76,72,71,78,64,64,66,64,61,59,63,62,63,64,66,67,66,68,79,77,77,79,78,79,79,78,81,78,81],&quot;st&quot;:[&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;]},{&quot;code&quot;:&quot;0015S0&quot;,&quot;name&quot;:&quot;페스카로&quot;,&quot;prev&quot;:12900.0,&quot;px&quot;:[13980.0,13890.0,13620.0,13470.0,13440.0,13340.0,13430.0,13520.0,13650.0,13510.0,13970.0,14070.0,13940.0,14170.0,14140.0,14230.0,14190.0,14340.0,14280.0,14270.0,14030.0,13980.0,14080.0,13820.0,13730.0,13700.0,13790.0,13940.0,13900.0,13900.0],&quot;chg&quot;:[8.37,7.67,5.58,4.42,4.19,3.41,4.11,4.81,5.81,4.73,8.29,9.07,8.06,9.84,9.61,10.31,10.0,11.16,10.7,10.62,8.76,8.37,9.15,7.13,6.43,6.2,6.9,8.06,7.75,7.75],&quot;cum&quot;:[37.9,63.6,80.6,91.8,98.1,106.1,108.8,118.0,124.8,129.2,139.4,180.1,193.2,203.4,231.4,247.9,255.7,267.7,274.8,280.6,289.5,295.4,298.4,305.2,312.3,316.4,319.9,324.3,328.9,330.8],&quot;score&quot;:[74,70,59,0,0,0,0,0,37,0,49,52,47,56,54,57,55,61,59,65,56,54,57,48,45,43,46,51,50,50],&quot;st&quot;:[&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;rank&quot;,&quot;below&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;]},{&quot;code&quot;:&quot;229640&quot;,&quot;name&quot;:&quot;LS에코에너지&quot;,&quot;prev&quot;:54800.0,&quot;px&quot;:[null,null,59400.0,60500.0,59100.0,58600.0,58900.0,58100.0,58200.0,58000.0,58300.0,58100.0,58400.0,58200.0,58800.0,59100.0,59200.0,59100.0,59100.0,58400.0,58600.0,58700.0,58900.0,59000.0,59200.0,59300.0,59200.0,59100.0,58800.0,58700.0],&quot;chg&quot;:[null,null,8.39,10.4,7.85,6.93,7.48,6.02,6.2,5.84,6.39,6.02,6.57,6.2,7.3,7.85,8.03,7.85,7.85,6.57,6.93,7.12,7.48,7.66,8.03,8.21,8.03,7.85,7.3,7.12],&quot;cum&quot;:[0.0,0.0,24.2,45.9,57.7,74.1,82.8,99.7,107.8,123.1,129.6,135.5,144.5,147.9,153.8,162.2,167.3,170.7,173.9,177.4,182.6,186.9,190.1,195.5,197.6,200.9,207.6,209.2,212.3,214.4],&quot;score&quot;:[0,0,54,64,52,38,40,34,34,33,35,34,36,34,39,42,43,42,42,42,43,44,45,46,47,48,47,46,44,43],&quot;st&quot;:[&quot;wait&quot;,&quot;wait&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;]},{&quot;code&quot;:&quot;488280&quot;,&quot;name&quot;:&quot;에스투더블유&quot;,&quot;prev&quot;:15100.0,&quot;px&quot;:[16300.0,16200.0,16350.0,16750.0,16750.0,16750.0,17030.0,16930.0,17170.0,16860.0,16900.0,17050.0,17280.0,17520.0,17950.0,17830.0,18120.0,18420.0,18420.0,18420.0,18750.0,18550.0,18260.0,18080.0,18080.0,17970.0,18210.0,17950.0,17980.0,18300.0],&quot;chg&quot;:[7.95,7.28,8.28,10.93,10.93,10.93,12.78,12.12,13.71,11.66,11.92,12.91,14.44,16.03,18.87,18.08,20.0,21.99,21.99,21.99,24.17,22.85,20.93,19.74,19.74,19.01,20.6,18.87,19.07,21.19],&quot;cum&quot;:[7.5,11.9,15.6,21.4,21.4,21.4,32.2,40.5,46.8,51.7,54.6,57.3,63.1,74.2,88.6,94.1,111.0,126.5,126.5,126.5,147.9,160.5,168.8,178.5,187.0,192.1,197.1,200.7,204.5,210.3],&quot;score&quot;:[48,44,49,59,58,50,53,49,56,47,48,53,59,62,69,66,72,73,73,78,77,76,73,72,72,69,73,69,70,74],&quot;st&quot;:[&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;]},{&quot;code&quot;:&quot;158430&quot;,&quot;name&quot;:&quot;아톤&quot;,&quot;prev&quot;:8970.0,&quot;px&quot;:[9240.0,9690.0,9690.0,9690.0,9370.0,9410.0,9370.0,9310.0,9400.0,9320.0,9510.0,9610.0,9700.0,9720.0,9880.0,9720.0,9780.0,9790.0,9710.0,9760.0,9690.0,9620.0,9510.0,9520.0,9540.0,9460.0,9490.0,9380.0,9290.0,9390.0],&quot;chg&quot;:[3.01,8.03,8.03,8.03,4.46,4.91,4.46,3.79,4.79,3.9,6.02,7.13,8.14,8.36,10.14,8.36,9.03,9.14,8.25,8.81,8.03,7.25,6.02,6.13,6.35,5.46,5.8,4.57,3.57,4.68],&quot;cum&quot;:[13.4,39.8,39.8,39.8,69.2,86.4,97.9,105.8,112.7,119.3,128.4,147.0,166.3,175.8,198.4,209.0,217.7,225.4,230.7,237.8,246.8,258.6,264.1,271.2,278.7,281.9,287.9,292.6,299.7,305.0],&quot;score&quot;:[0,68,64,60,0,0,0,0,0,0,40,47,50,52,56,48,51,52,48,57,53,49,43,43,44,40,41,0,0,0],&quot;st&quot;:[&quot;below&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;]},{&quot;code&quot;:&quot;203650&quot;,&quot;name&quot;:&quot;드림시큐리티&quot;,&quot;prev&quot;:3835.0,&quot;px&quot;:[3880.0,3960.0,3995.0,4005.0,3990.0,4020.0,4040.0,4030.0,4065.0,4015.0,4040.0,4110.0,4110.0,4110.0,4140.0,4085.0,4100.0,4120.0,4095.0,4080.0,4070.0,4035.0,4020.0,4015.0,4015.0,3980.0,4005.0,3960.0,3945.0,3960.0],&quot;chg&quot;:[1.17,3.26,4.17,4.43,4.04,4.82,5.35,5.08,6.0,4.69,5.35,7.17,7.17,7.17,7.95,6.52,6.91,7.43,6.78,6.39,6.13,5.22,4.82,4.69,4.69,3.78,4.43,3.26,2.87,3.26],&quot;cum&quot;:[10.2,38.7,54.2,74.5,87.0,96.7,117.2,126.0,139.7,151.8,159.9,186.9,197.0,210.3,228.9,238.8,248.1,253.4,260.5,268.5,279.6,291.8,299.1,308.1,320.6,329.6,336.6,343.5,353.8,358.2],&quot;score&quot;:[0,0,0,0,0,0,44,42,48,0,43,52,52,52,53,45,48,50,47,51,50,44,0,0,0,0,0,0,0,0],&quot;st&quot;:[&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;below&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;]},{&quot;code&quot;:&quot;042510&quot;,&quot;name&quot;:&quot;라온시큐어&quot;,&quot;prev&quot;:27550.0,&quot;px&quot;:[29000.0,28950.0,28300.0,29150.0,29450.0,29600.0,29650.0,29150.0,29400.0,28950.0,29200.0,29500.0,29350.0,29350.0,29300.0,29100.0,29050.0,29000.0,28750.0,28700.0,28750.0,28400.0,28200.0,28300.0,28050.0,28000.0,28000.0,27850.0,27400.0,27500.0],&quot;chg&quot;:[5.26,5.08,2.72,5.81,6.9,7.44,7.62,5.81,6.72,5.08,5.99,7.08,6.53,6.53,6.35,5.63,5.44,5.26,4.36,4.17,4.36,3.09,2.36,2.72,1.81,1.63,1.63,1.09,-0.54,-0.18],&quot;cum&quot;:[18.7,39.3,50.2,68.6,89.8,103.1,120.7,129.8,135.0,145.0,152.7,160.5,166.9,171.2,174.4,178.7,182.4,188.0,194.8,201.3,207.1,214.8,218.7,221.4,227.6,233.1,240.4,245.6,253.6,256.3],&quot;score&quot;:[56,52,0,56,61,50,49,39,43,34,39,45,42,42,41,37,36,35,0,0,0,0,0,0,0,0,0,0,0,0],&quot;st&quot;:[&quot;card&quot;,&quot;card&quot;,&quot;below&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;,&quot;below&quot;]},{&quot;code&quot;:&quot;486990&quot;,&quot;name&quot;:&quot;노타&quot;,&quot;prev&quot;:19490.0,&quot;px&quot;:[20950.0,20600.0,20950.0,21050.0,21000.0,21500.0,21500.0,21700.0,21500.0,21350.0,21450.0,21900.0,22100.0,22050.0,22000.0,21850.0,22000.0,21950.0,22000.0,22150.0,22450.0,22700.0,22700.0,22700.0,22650.0,22550.0,22400.0,22300.0,22250.0,22800.0],&quot;chg&quot;:[7.49,5.7,7.49,8.0,7.75,10.31,10.31,11.34,10.31,9.54,10.06,12.37,13.39,13.13,12.88,12.11,12.88,12.62,12.88,13.65,15.19,16.47,16.47,16.47,16.21,15.7,14.93,14.42,14.16,16.98],&quot;cum&quot;:[15.9,20.5,23.2,27.6,29.4,37.5,50.1,57.9,60.6,65.1,67.4,78.0,89.6,94.2,98.9,102.0,104.5,107.0,109.6,111.6,117.7,125.4,126.2,126.2,132.7,138.4,146.3,150.4,154.0,164.0],&quot;score&quot;:[58,45,54,53,50,52,52,55,50,46,48,56,57,56,55,52,55,54,55,62,67,70,69,69,68,66,63,61,60,70],&quot;st&quot;:[&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;rank&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;,&quot;card&quot;]}]}];
+
+const $ = (id) =&gt; document.getElementById(id);
+const SVG = &quot;http://www.w3.org/2000/svg&quot;;
+const reduce = matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches;
+const STEP_MS = 800;          // 1분 = 0.8초 → 30분 = 24초
+const N_SLOT = 6;
+const WHY = {below: &quot;5% 아래로&quot;, above: &quot;25% 넘어 제외&quot;, rank: &quot;순위 밖&quot;, wait: &quot;거래 전&quot;};
+
+const stage = $(&quot;stage&quot;), cardsEl = $(&quot;cards&quot;), chipsEl = $(&quot;chips&quot;), ground = $(&quot;ground&quot;);
+const balloon = $(&quot;balloon&quot;), ropesEl = $(&quot;ropes&quot;), beam = $(&quot;beam&quot;), axisEl = $(&quot;axis&quot;);
+const G = {W: 0, H: 0, cw: 130, ch: 86, bs: 1, bx: 0, by: 4, yTop: 0, yBot: 0, gh: 70, slotX: []};
+let D = null;                 // 지금 보는 날짜의 자료
+let st = null;                // 재생 상태
+let bob = 0;
+
+/* ---------- 줄 · 포트 ---------- */
+const ropes = [];
+for (let k = 0; k &lt; N_SLOT; k++) {
+  const rope = document.createElementNS(SVG, &quot;path&quot;); rope.setAttribute(&quot;class&quot;, &quot;rope&quot;);
+  const bead = document.createElementNS(SVG, &quot;path&quot;); bead.setAttribute(&quot;class&quot;, &quot;bead&quot;);
+  const plug = document.createElementNS(SVG, &quot;circle&quot;); plug.setAttribute(&quot;class&quot;, &quot;plug&quot;); plug.setAttribute(&quot;r&quot;, &quot;4.5&quot;);
+  ropesEl.append(rope, bead, plug);
+  const port = document.createElementNS(SVG, &quot;circle&quot;);
+  port.setAttribute(&quot;class&quot;, &quot;port&quot;); port.setAttribute(&quot;r&quot;, &quot;3.2&quot;); port.setAttribute(&quot;cy&quot;, &quot;189&quot;); port.setAttribute(&quot;cx&quot;, String(60 + 18 * k));
+  $(&quot;ports&quot;).append(port);
+  ropes.push({rope, bead, plug, port});
+}
+
+/* ---------- 치수 ---------- */
+function measure() {
+  const r = stage.getBoundingClientRect();
+  G.W = r.width; G.H = r.height;
+  const small = G.W &lt; 620;
+  stage.classList.toggle(&quot;small&quot;, small);
+  G.cw = Math.max(54, Math.min(150, G.W / N_SLOT - 10));
+  G.ch = small ? 62 : Math.round(G.cw * 0.66);
+  stage.style.setProperty(&quot;--cw&quot;, G.cw + &quot;px&quot;);
+  stage.style.setProperty(&quot;--ch&quot;, G.ch + &quot;px&quot;);
+  G.gh = chipsEl.offsetHeight + 28;
+  ground.style.height = G.gh + &quot;px&quot;;
+  G.bs = Math.max(0.5, Math.min(1, G.W / 880));
+  G.bx = G.W * (small ? 0.68 : 0.55);
+  G.by = 4;
+  G.yTop = G.by + 200 * G.bs + 30;
+  G.yBot = Math.max(G.yTop + 70, G.H - G.gh - G.ch - 16);
+  const pad = 6;
+  for (let k = 0; k &lt; N_SLOT; k++) G.slotX[k] = pad + (G.W - 2 * pad - G.cw) * k / (N_SLOT - 1);
+  drawAxis();
+}
+const S_LO = 20;             // 높이 눈금의 아래 끝(점). 이보다 낮은 점수는 맨 아래 줄에 둔다
+const yFor = (score) =&gt; G.yTop + (1 - (Math.max(S_LO, Math.min(100, score)) - S_LO) / (100 - S_LO)) * (G.yBot - G.yTop);
+
+function drawAxis() {
+  axisEl.textContent = &quot;&quot;;
+  for (const v of [100, 60, S_LO]) {
+    const y = yFor(v) + G.ch / 2;
+    const ln = document.createElementNS(SVG, &quot;line&quot;);
+    ln.setAttribute(&quot;x1&quot;, &quot;40&quot;); ln.setAttribute(&quot;x2&quot;, String(G.W)); ln.setAttribute(&quot;y1&quot;, y); ln.setAttribute(&quot;y2&quot;, y);
+    const tx = document.createElementNS(SVG, &quot;text&quot;);
+    tx.setAttribute(&quot;x&quot;, &quot;2&quot;); tx.setAttribute(&quot;y&quot;, y + 4); tx.textContent = v + &quot;점&quot;;
+    axisEl.append(ln, tx);
+  }
+}
+
+/* ---------- 글자 도우미 ---------- */
+const hasBatchim = (w) =&gt; { const c = w.charCodeAt(w.length - 1); return c &gt;= 0xAC00 &amp;&amp; c &lt;= 0xD7A3 ? (c - 0xAC00) % 28 : 0; };
+const ro = (w) =&gt; { const b = hasBatchim(w); return w + (b &amp;&amp; b !== 8 ? &quot;으로&quot; : &quot;로&quot;); };
+const pct = (v) =&gt; (v &gt;= 0 ? &quot;+&quot; : &quot;&quot;) + v.toFixed(1) + &quot;%&quot;;
+const won = (v) =&gt; Math.round(v).toLocaleString(&quot;ko-KR&quot;) + &quot;원&quot;;
+
+/* ---------- 카드 ---------- */
+function makeCard(s) {
+  const el = document.createElement(&quot;div&quot;);
+  el.className = &quot;card&quot; + (s.name.length &gt; 7 ? &quot; long&quot; : &quot;&quot;);
+  el.innerHTML = &#x27;&lt;div class=&quot;nm&quot;&gt;&lt;/div&gt;&lt;svg class=&quot;spark&quot; viewBox=&quot;0 0 100 30&quot; preserveAspectRatio=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;&#x27; +
+    &#x27;&lt;polygon class=&quot;ar&quot;&gt;&lt;/polygon&gt;&lt;polyline class=&quot;ln&quot;&gt;&lt;/polyline&gt;&lt;/svg&gt;&lt;div class=&quot;bt&quot;&gt;&lt;span class=&quot;pct&quot;&gt;&lt;/span&gt;&lt;span class=&quot;pt&quot;&gt;&lt;/span&gt;&lt;/div&gt;&#x27;;
+  el.querySelector(&quot;.nm&quot;).textContent = s.name;
+  cardsEl.append(el);
+  return el;
+}
+function paintCard(c, i) {
+  const s = c.s, v = s.chg[i];
+  const p = c.el.querySelector(&quot;.pct&quot;);
+  p.textContent = pct(v); p.classList.toggle(&quot;dn&quot;, v &lt; 0);
+  c.el.querySelector(&quot;.pt&quot;).textContent = s.score[i] + &quot;점&quot;;
+  const vals = s.px.slice(0, i + 1).filter((x) =&gt; x != null);
+  if (vals.length === 1) vals.push(vals[0]);
+  const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  const pts = vals.map((x, k) =&gt; (k / (vals.length - 1) * 100).toFixed(1) + &quot;,&quot; + (27 - (x - lo) / span * 23).toFixed(1));
+  c.el.querySelector(&quot;.ln&quot;).setAttribute(&quot;points&quot;, pts.join(&quot; &quot;));
+  c.el.querySelector(&quot;.ar&quot;).setAttribute(&quot;points&quot;, &quot;0,30 &quot; + pts.join(&quot; &quot;) + &quot; 100,30&quot;);
+}
+function hang(s) {
+  const old = st.cards.get(s.code);
+  if (old) old.el.remove();
+  const slot = st.slots.indexOf(null);
+  st.slots[slot] = s.code;
+  const c = {code: s.code, s, el: makeCard(s), slot, state: &quot;on&quot;,
+    x: G.slotX[slot], y: G.H - G.gh - G.ch * 0.6, sc: 0.6, op: 0, tx: G.slotX[slot], ty: 0, ts: 1, to: 1};
+  st.cards.set(s.code, c);
+  return c;
+}
+function drop(c, why) {
+  if (c.state !== &quot;on&quot;) return;
+  st.slots[c.slot] = null;
+  c.state = &quot;fall&quot;; c.t0 = performance.now(); c.y0 = c.y;
+  c.el.classList.remove(&quot;focus&quot;); c.el.classList.add(&quot;gone&quot;);
+  const tag = document.createElement(&quot;span&quot;); tag.className = &quot;why&quot;; tag.textContent = why;
+  c.el.append(tag);
+}
+
+/* ---------- 한 칸 그리기 ---------- */
+const holdersAt = (i) =&gt; D.stocks.filter((s) =&gt; s.st[i] === &quot;card&quot;).sort((a, b) =&gt; b.score[i] - a.score[i] || b.cum[i] - a.cum[i]);
+
+function applyStep(i) {
+  const holders = holdersAt(i);
+  const hold = new Set(holders.map((s) =&gt; s.code));
+  for (const c of st.cards.values()) if (c.state === &quot;on&quot; &amp;&amp; !hold.has(c.code)) drop(c, WHY[c.s.st[i]] || &quot;순위 밖&quot;);
+  for (const s of holders) {
+    let c = st.cards.get(s.code);
+    if (!c || c.state !== &quot;on&quot;) c = hang(s);
+    c.ty = yFor(s.score[i]);
+    paintCard(c, i);
+  }
+  paintHud(); paintPanel(); paintChips();
+}
+
+function paintChips() {
+  for (const el of chipsEl.children) {
+    const c = st.cards.get(el.dataset.code);
+    el.classList.toggle(&quot;up&quot;, !!c &amp;&amp; (c.state === &quot;on&quot; || c.state === &quot;pick&quot;));
+  }
+}
+
+function paintHud() {
+  const i = st.i, top = holdersAt(i)[0];
+  let phase, big, sub;
+  if (st.phase === &quot;scan&quot;) {
+    phase = &quot;대장주를 찾는 중&quot;; big = (30 - i) + &quot;:00&quot;;
+    sub = top ? &quot;지금 1위는 &quot; + top.name + &quot;입니다.&quot; : &quot;아직 조건에 맞는 종목이 없습니다.&quot;;
+  } else if (st.phase === &quot;grade&quot; || st.phase === &quot;sorted&quot;) {
+    phase = &quot;한 종목씩 채점하는 중&quot;; big = &quot;9:30&quot;; sub = &quot;거래대금, 상승률, 버티는 힘을 봅니다.&quot;;
+  } else if (st.phase === &quot;drop&quot;) {
+    phase = &quot;한 종목씩 채점하는 중&quot;; big = &quot;9:30&quot;; sub = &quot;점수가 낮은 종목부터 내려놓습니다.&quot;;
+  } else if (st.pick) {
+    phase = &quot;이날의 대장주&quot;; big = st.pick.s.score[29] + &quot;점&quot;;
+    sub = ro(st.pick.s.name) + &quot; 정했습니다. 주문은 내지 않고 기록만 남깁니다.&quot;;
+  } else {
+    phase = &quot;대장주 없음&quot;; big = &quot;9:30&quot;; sub = &quot;9시 30분에 조건에 맞는 종목이 없었습니다.&quot;;
+  }
+  $(&quot;phase&quot;).textContent = phase; $(&quot;big&quot;).textContent = big; $(&quot;sub&quot;).textContent = sub;
+}
+
+const rowEls = new Map();
+function paintPanel() {
+  const i = st.i, scan = st.phase === &quot;scan&quot;, grading = st.phase === &quot;grade&quot;;
+  let list;
+  if (grading) list = st.gradeOrder.map((c) =&gt; c.s);
+  else list = holdersAt(i);
+  $(&quot;panelTitle&quot;).textContent = scan ? &quot;9:&quot; + String(i).padStart(2, &quot;0&quot;) + &quot; 순위&quot; : &quot;채점 결과&quot;;
+  $(&quot;panelNote&quot;).textContent = scan ? &quot;카드가 높이 뜰수록 점수가 높습니다. 상승률이 5~25%를 벗어나면 내려놓습니다.&quot; : D.note;
+  const rowsEl = $(&quot;rows&quot;);
+  const keep = new Set(list.map((s) =&gt; s.code));
+  for (const [code, el] of rowEls) if (!keep.has(code)) { el.remove(); rowEls.delete(code); }
+  let empty = rowsEl.querySelector(&quot;.empty&quot;);
+  if (!list.length) {
+    if (!empty) { empty = document.createElement(&quot;p&quot;); empty.className = &quot;empty&quot;; rowsEl.append(empty); }
+    empty.textContent = &quot;조건에 맞는 종목이 없습니다.&quot;;
+  } else if (empty) empty.remove();
+  list.forEach((s, k) =&gt; {
+    let el = rowEls.get(s.code);
+    if (!el) {
+      el = document.createElement(&quot;div&quot;); el.className = &quot;row&quot;;
+      el.innerHTML = &#x27;&lt;span class=&quot;rk&quot;&gt;&lt;/span&gt;&lt;span class=&quot;nm&quot;&gt;&lt;/span&gt;&lt;span class=&quot;pc&quot;&gt;&lt;/span&gt;&lt;span class=&quot;bar&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;pt&quot;&gt;&lt;/span&gt;&#x27;;
+      el.querySelector(&quot;.nm&quot;).textContent = s.name;
+      rowsEl.append(el); rowEls.set(s.code, el);
+    }
+    const shown = !grading || st.graded.has(s.code);
+    el.style.order = k;
+    el.classList.toggle(&quot;first&quot;, !grading &amp;&amp; k === 0);
+    el.querySelector(&quot;.rk&quot;).textContent = grading ? &quot;·&quot; : k + 1;
+    const pc = el.querySelector(&quot;.pc&quot;); pc.textContent = pct(s.chg[i]); pc.classList.toggle(&quot;dn&quot;, s.chg[i] &lt; 0);
+    el.querySelector(&quot;.bar i&quot;).style.width = (shown ? s.score[i] : 0) + &quot;%&quot;;
+    el.querySelector(&quot;.pt&quot;).textContent = shown ? s.score[i] + &quot;점&quot; : &quot;…&quot;;
+  });
+}
+
+/* ---------- 진행 ---------- */
+function onCards() { return [...st.cards.values()].filter((c) =&gt; c.state === &quot;on&quot;); }
+
+function tick() {
+  if (st.clock &lt; st.next) return;
+  if (st.phase === &quot;scan&quot;) {
+    if (st.i &lt; 29) { st.i++; applyStep(st.i); st.next += STEP_MS; sfx(&quot;tick&quot;); }
+    else {
+      st.phase = &quot;grade&quot;; st.gradeOrder = onCards().sort((a, b) =&gt; a.slot - b.slot); st.gIdx = 0; st.graded = new Set();
+      paintHud(); paintPanel(); st.next += 700;
+    }
+  } else if (st.phase === &quot;grade&quot;) {
+    if (st.focus) st.focus.el.classList.remove(&quot;focus&quot;);
+    if (st.gIdx &lt; st.gradeOrder.length) {
+      st.focus = st.gradeOrder[st.gIdx++]; st.focus.el.classList.add(&quot;focus&quot;); st.graded.add(st.focus.code);
+      paintPanel(); sfx(&quot;blip&quot;); st.next += 750;
+    } else {
+      st.focus = null; st.phase = &quot;sorted&quot;; paintPanel(); st.next += 900;
+    }
+  } else if (st.phase === &quot;sorted&quot;) {
+    st.phase = &quot;drop&quot;; paintHud();
+    st.dropList = onCards().sort((a, b) =&gt; a.s.score[29] - b.s.score[29] || a.s.cum[29] - b.s.cum[29]);
+    st.dropList.pop();                       // 가장 높은 한 종목은 남긴다
+    st.next += 500;
+  } else if (st.phase === &quot;drop&quot;) {
+    if (st.dropList.length) { drop(st.dropList.shift(), &quot;탈락&quot;); paintChips(); sfx(&quot;drop&quot;); st.next += 600; }
+    else {
+      st.phase = &quot;pick&quot;; st.pick = onCards()[0] || null;
+      if (st.pick) { st.pick.state = &quot;pick&quot;; st.pick.el.classList.add(&quot;pick&quot;); placePick(); sfx(&quot;win&quot;); }
+      $(&quot;eyesOpen&quot;).style.display = st.pick ? &quot;none&quot; : &quot;&quot;; $(&quot;eyesHappy&quot;).style.display = st.pick ? &quot;&quot; : &quot;none&quot;;
+      axisEl.style.display = &quot;none&quot;;
+      paintHud(); st.next = Infinity;
+    }
+  }
+}
+function placePick() {
+  const c = st.pick; if (!c) return;
+  c.ts = G.W &lt; 620 ? 1.9 : 1.75;
+  c.tx = G.bx - G.cw / 2 - (G.W &lt; 620 ? G.W * 0.16 : G.W * 0.07);
+  c.ty = G.yTop + 14;
+}
+
+function restart() {
+  for (const c of (st ? st.cards.values() : [])) c.el.remove();
+  for (const el of rowEls.values()) el.remove(); rowEls.clear();
+  st = {i: 0, phase: &quot;scan&quot;, clock: 0, next: STEP_MS, paused: false, slots: new Array(N_SLOT).fill(null),
+    cards: new Map(), gradeOrder: [], gIdx: 0, graded: new Set(), dropList: [], focus: null, pick: null};
+  $(&quot;eyesOpen&quot;).style.display = &quot;&quot;; $(&quot;eyesHappy&quot;).style.display = &quot;none&quot;; axisEl.style.display = &quot;&quot;;
+  $(&quot;btnPause&quot;).textContent = &quot;멈춤&quot;;
+  applyStep(0);
+}
+
+/* ---------- 매 프레임 ---------- */
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(64, now - last); last = now;
+  if (st &amp;&amp; !st.paused) { st.clock += dt; tick(); }
+  const k = reduce ? 1 : 1 - Math.exp(-dt / 170);
+  bob = reduce ? 0 : Math.sin(now / 1100) * 5;
+  const bw = 210 * G.bs;
+  balloon.style.transform = &quot;translate(&quot; + (G.bx - bw / 2) + &quot;px,&quot; + (G.by + bob) + &quot;px) scale(&quot; + G.bs + &quot;)&quot;;
+  if (st) {
+    for (const c of [...st.cards.values()]) {
+      if (c.state === &quot;fall&quot;) {
+        const p = Math.min(1, (now - c.t0) / 950), e = p * p;
+        c.y = c.y0 + (G.H - G.gh - G.ch * 0.55 - c.y0) * e; c.sc = 1 - 0.42 * p; c.op = p &lt; 0.72 ? 1 : 1 - (p - 0.72) / 0.28;
+        if (p &gt;= 1) { c.el.remove(); if (st.cards.get(c.code) === c) st.cards.delete(c.code); paintChips(); continue; }
+      } else {
+        c.x += (c.tx - c.x) * k; c.y += (c.ty - c.y) * k; c.sc += (c.ts - c.sc) * k; c.op += (c.to - c.op) * k;
+      }
+      c.el.style.transform = &quot;translate(&quot; + c.x.toFixed(1) + &quot;px,&quot; + c.y.toFixed(1) + &quot;px) scale(&quot; + c.sc.toFixed(3) + &quot;)&quot;;
+      c.el.style.opacity = c.op.toFixed(2);
+    }
+    drawRopes(now);
+  }
+  requestAnimationFrame(frame);
+}
+function drawRopes(now) {
+  const bw = 210 * G.bs, left = G.bx - bw / 2, ay = G.by + bob + 196 * G.bs;
+  const bySlot = new Array(N_SLOT).fill(null);
+  for (const c of st.cards.values()) if (c.state === &quot;on&quot; || c.state === &quot;pick&quot;) bySlot[c.slot] = c;
+  for (let k = 0; k &lt; N_SLOT; k++) {
+    const r = ropes[k], ax = left + (60 + 18 * k) * G.bs, c = bySlot[k];
+    r.port.classList.toggle(&quot;lit&quot;, !!c);
+    if (c) {
+      const ex = c.x + G.cw / 2, ey = c.y - 3, d = Math.max(36, ey - ay);
+      const path = &quot;M&quot; + ax.toFixed(1) + &quot; &quot; + ay.toFixed(1) + &quot;C&quot; + ax.toFixed(1) + &quot; &quot; + (ay + d * 0.55).toFixed(1) + &quot; &quot; +
+        ex.toFixed(1) + &quot; &quot; + (ey - d * 0.55).toFixed(1) + &quot; &quot; + ex.toFixed(1) + &quot; &quot; + ey.toFixed(1);
+      r.rope.setAttribute(&quot;d&quot;, path); r.rope.classList.remove(&quot;idle&quot;);
+      r.bead.setAttribute(&quot;d&quot;, path); r.bead.style.display = &quot;&quot;;
+      r.plug.style.display = &quot;none&quot;;
+    } else {
+      const sway = (reduce ? 0 : Math.sin(now / 900 + k * 1.7) * 5) + (k - 2.5) * 9 * G.bs;
+      const len = (42 + (k % 3) * 12) * G.bs, ex = ax + sway * 1.5, ey = ay + len;
+      r.rope.setAttribute(&quot;d&quot;, &quot;M&quot; + ax.toFixed(1) + &quot; &quot; + ay.toFixed(1) + &quot;Q&quot; + (ax + sway * 0.2).toFixed(1) + &quot; &quot; + (ay + len * 0.7).toFixed(1) + &quot; &quot; + ex.toFixed(1) + &quot; &quot; + ey.toFixed(1));
+      r.rope.classList.add(&quot;idle&quot;); r.bead.style.display = &quot;none&quot;;
+      r.plug.style.display = &quot;&quot;; r.plug.setAttribute(&quot;cx&quot;, ex.toFixed(1)); r.plug.setAttribute(&quot;cy&quot;, ey.toFixed(1));
+    }
+  }
+  const f = st.focus;
+  if (f &amp;&amp; f.state === &quot;on&quot;) {
+    beam.setAttribute(&quot;points&quot;, (G.bx - 12) + &quot;,&quot; + ay + &quot; &quot; + (G.bx + 12) + &quot;,&quot; + ay + &quot; &quot; + (f.x + G.cw + 8) + &quot;,&quot; + (f.y + G.ch) + &quot; &quot; + (f.x - 8) + &quot;,&quot; + (f.y + G.ch));
+    beam.classList.add(&quot;on&quot;);
+  } else beam.classList.remove(&quot;on&quot;);
+}
+
+/* ---------- 소리 (단추를 눌렀을 때만 켜진다) ---------- */
+let actx = null, soundOn = false;
+function sfx(kind) {
+  if (!soundOn || !actx) return;
+  try {
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    const len = kind === &quot;win&quot; ? 0.55 : kind === &quot;drop&quot; ? 0.3 : 0.09;
+    o.type = &quot;sine&quot;;
+    if (kind === &quot;win&quot;) { o.frequency.setValueAtTime(784, t); o.frequency.setValueAtTime(1046, t + 0.13); o.frequency.setValueAtTime(1318, t + 0.26); }
+    else if (kind === &quot;drop&quot;) { o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(110, t + 0.28); }
+    else o.frequency.setValueAtTime(kind === &quot;blip&quot; ? 920 : 640, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(kind === &quot;tick&quot; ? 0.035 : 0.09, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + len + 0.05);
+  } catch (e) { /* 소리를 못 내도 화면은 그대로 간다 */ }
+}
+$(&quot;btnSound&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    actx.resume();
+    soundOn = !soundOn;
+  } catch (e) { soundOn = false; }
+  $(&quot;btnSound&quot;).textContent = soundOn ? &quot;소리 끄기&quot; : &quot;소리 켜기&quot;;
+  $(&quot;btnSound&quot;).setAttribute(&quot;aria-pressed&quot;, String(soundOn));
+  if (soundOn) sfx(&quot;blip&quot;);
+});
+
+/* ---------- 날짜 · 탭 ---------- */
+function setDay(idx) {
+  D = DAYS[idx];
+  $(&quot;dayLabel&quot;).textContent = D.label;
+  $(&quot;footText&quot;).textContent = D.label + &quot; 9:00~9:30의 실제 1분봉입니다. 그 시간 급등주 가운데 거래대금이 컸던 &quot; + D.n + &quot;종목만 넣고, 30분을 24초로 줄였습니다.&quot;;
+  $(&quot;ruleCount&quot;).textContent = D.label + &quot;에는 한 번이라도 조건에 든 &quot; + D.inband + &quot;종목 가운데 &quot; + D.n + &quot;종목을 넣었습니다.&quot;;
+  chipsEl.textContent = &quot;&quot;;
+  for (const s of D.stocks) {
+    const el = document.createElement(&quot;span&quot;); el.className = &quot;chip&quot;; el.dataset.code = s.code; el.textContent = s.name;
+    chipsEl.append(el);
+  }
+  measure();
+  restart();
+}
+function showTab(name) {
+  for (const t of [&quot;play&quot;, &quot;log&quot;, &quot;rule&quot;]) {
+    $(&quot;view-&quot; + t).hidden = t !== name;
+    $(&quot;tab-&quot; + t).setAttribute(&quot;aria-selected&quot;, String(t === name));
+  }
+  if (name === &quot;play&quot;) { measure(); relayout(); }
+}
+function relayout() {
+  if (!st) return;
+  for (const c of st.cards.values()) {
+    if (c.state === &quot;on&quot;) { c.tx = G.slotX[c.slot]; c.ty = yFor(c.s.score[st.i]); }
+  }
+  placePick();
+}
+function buildLog() {
+  const body = $(&quot;logBody&quot;);
+  body.textContent = &quot;&quot;;
+  DAYS.map((d, idx) =&gt; idx).reverse().forEach((idx) =&gt; {
+    const d = DAYS[idx], p = d.pick, tr = document.createElement(&quot;tr&quot;);
+    const cell = (html) =&gt; { const td = document.createElement(&quot;td&quot;); td.innerHTML = html; tr.append(td); return td; };
+    const cls = (v) =&gt; (v &gt;= 0 ? &quot;u&quot; : &quot;d&quot;);
+    cell(d.label);
+    if (p) {
+      const nameTd = cell(&quot;&quot;); nameTd.textContent = p.name + &quot; &quot;;
+      const sc = document.createElement(&quot;span&quot;); sc.className = &quot;s&quot;; sc.textContent = p.score + &quot;점&quot;; nameTd.append(sc);
+      cell(won(p.px930) + &#x27; &lt;span class=&quot;s&quot;&gt;전일 대비 &lt;/span&gt;&lt;span class=&quot;&#x27; + cls(p.chg) + &#x27;&quot;&gt;&#x27; + pct(p.chg) + &quot;&lt;/span&gt;&quot;);
+      cell(p.after_hi ? won(p.after_hi) + &#x27; &lt;span class=&quot;&#x27; + cls(p.ret_hi) + &#x27;&quot;&gt;&#x27; + pct(p.ret_hi) + &#x27;&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&#x27; +
+        p.after_hi_tm.slice(0, 2).replace(/^0/, &quot;&quot;) + &quot;:&quot; + p.after_hi_tm.slice(2) + &quot;&lt;/span&gt;&quot; : &quot;—&quot;);
+      cell(won(p.close) + &#x27; &lt;span class=&quot;&#x27; + cls(p.ret_close) + &#x27;&quot;&gt;&#x27; + pct(p.ret_close) + &quot;&lt;/span&gt;&quot;);
+    } else { cell(&quot;없음&quot;); cell(&quot;—&quot;); cell(&quot;—&quot;); cell(&quot;—&quot;); }
+    const td = document.createElement(&quot;td&quot;), b = document.createElement(&quot;button&quot;);
+    b.type = &quot;button&quot;; b.className = &quot;btn mini&quot;; b.textContent = &quot;재생&quot;;
+    b.addEventListener(&quot;click&quot;, () =&gt; { showTab(&quot;play&quot;); setDay(idx); });
+    td.append(b); tr.append(td); body.append(tr);
+  });
+}
+
+for (const t of [&quot;play&quot;, &quot;log&quot;, &quot;rule&quot;]) $(&quot;tab-&quot; + t).addEventListener(&quot;click&quot;, () =&gt; showTab(t));
+$(&quot;btnPause&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  if (!st) return;
+  st.paused = !st.paused;
+  $(&quot;btnPause&quot;).textContent = st.paused ? &quot;계속&quot; : &quot;멈춤&quot;;
+});
+$(&quot;btnRestart&quot;).addEventListener(&quot;click&quot;, () =&gt; { showTab(&quot;play&quot;); restart(); });
+addEventListener(&quot;resize&quot;, () =&gt; {
+  const was = G.W; measure();
+  if (was &lt; 50 &amp;&amp; G.W &gt;= 50) restart();     // 대시보드 탭처럼 가려져 있다가 처음 보이면 처음부터 재생한다
+  else relayout();
+});
+
+if (DAYS.length) {
+  buildLog();
+  setDay(DAYS.length - 1);
+  if (document.fonts &amp;&amp; document.fonts.ready) document.fonts.ready.then(() =&gt; { measure(); relayout(); });
+  requestAnimationFrame(frame);
+} else {
+  $(&quot;sub&quot;).textContent = &quot;넣을 자료가 없습니다.&quot;;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  </section>
+</div>
 <div class="tab-panel" id="tab-today" role="tabpanel" hidden>
 <section>
     <div class="sechead"><h2>오늘의 후보</h2><span class="rule"></span>
-      <span class="note">판정 기준 <b>2026-12-30 종가</b> · 데이터 추출 2026-12-30 09:52</span></div>
+      <span class="note">판정 기준 <b>2026-12-30 종가</b> · 데이터 추출 2026-12-30 10:13</span></div>
     <div class="note" style="margin:0 0 8px"><span class="pill skip" style="margin-left:0">이전 방식</span> 2026-12-17 부터 매매 방식은 주도주매매입니다. 이 탭은 변곡점매매의 후보·일지를 기록으로 계속 남깁니다.</div>
     
     <div class="sieve">
@@ -922,7 +1625,7 @@ html{-webkit-text-size-adjust:100%}
 <section>
     <div class="sechead"><h2>테마 동반상승 · 대장주 관측</h2><span class="rule"></span>
       <span class="note">09:05~10:00 5분마다 · 구성 4↑ · 상승 80%↑ · 평균 +3%↑ · 최근 5일 · 관측만</span></div>
-    <div class="sub"><b>오늘 첫 충족 테마 · 실시간</b> <span class="note">2026-12-30 · 마지막 스냅샷 09:50 · 09:05~10:00 5분마다, 그 뒤 슬롯마다 · 카카오 알림과 같은 내용</span></div>
+    <div class="sub"><b>오늘 첫 충족 테마 · 실시간</b> <span class="note">2026-12-30 · 마지막 스냅샷 10:04 · 09:05~10:00 5분마다, 그 뒤 슬롯마다 · 카카오 알림과 같은 내용</span></div>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>첫 충족</th><th>테마 <span class="mk">상승/구성</span></th><th style="text-align:right">테마 등락</th><th>대장 <span class="mk">등락 · 거래대금</span></th><th>2등</th></tr></thead>
