@@ -558,7 +558,7 @@ html{-webkit-text-size-adjust:100%}
       <span class="who" id="who"></span>
       <span class="authmsg" id="authmsg"></span>
     </div>
-    <div class="stamp">기준 시각 <b>2027-01-01 10:11 KST</b> · 계좌 <b><span data-secret="account" data-masked="5252****10">5252****10</span></b> · 전략 <b>변곡</b></div>
+    <div class="stamp">기준 시각 <b>2027-01-01 10:21 KST</b> · 계좌 <b><span data-secret="account" data-masked="5252****10">5252****10</span></b> · 전략 <b>변곡</b></div>
     </div>
     <!-- docs/ai-trading.svg 를 빌드 때 인라인한다. 공개 사이트는 index.html 하나만
          복사하므로 외부 파일로 두면 거기서 깨진다. -->
@@ -641,7 +641,7 @@ html{-webkit-text-size-adjust:100%}
   <div class="strip strip-1">
     <div class="chip">
       <span class="k">마지막 갱신</span>
-      <span class="v num">01-01 10:11</span>
+      <span class="v num">01-01 10:21</span>
       <span class="s"><span class="dot live"></span>변곡 돌파 · 15:34 종가 판정 → 18:00 애프터마켓 매수</span>
     </div>
   </div>
@@ -666,11 +666,11 @@ html{-webkit-text-size-adjust:100%}
       정규장 종가 매수 → 다음 날 시가가 +2.25% 이상이면 시가 매도, 오전에 +2.25% 에 닿으면 매도, 못 닿으면 10:00 정리 (비용 차감 전). 결과 마크: 수익률이 0보다 크면 ✓ 성공, 아니면 ✗ 실패.<br>
       고르는 기준은 최근 3년 자료로 확인해 보니 강한 종목 평균과 비슷한 수준이었고(2026-12-18 검증), 2026-12-15 부터 매일 결과를 쌓아 성과를 확인하는 중입니다. 매수가는 정규장 종가, 매도가·시각은 5분봉으로 계산한 기록입니다(주문은 내지 않음). 추적 매도(고점 +2% 뒤 1.5%p 밀리면 매도)는 비교용으로 함께 적습니다.</div>
     
-    <div class="sub"><b>01-01 장중 잠정 주도주</b> <span class="note">10:10 기준 · 종가 확정 전 · 일지에는 기록하지 않음 · 16:15 갱신 때 종가로 확정</span></div>
+    <div class="sub"><b>01-01 장중 잠정 주도주</b> <span class="note">10:20 기준 · 종가 확정 전 · 일지에는 기록하지 않음 · 16:15 갱신 때 종가로 확정</span></div>
     <div class="blank">이 시각에는 기준을 넘은 종목이 없습니다.</div>
     <details class="fold" style="margin-top:10px">
-      <summary><span class="fold-cap">01-01 장중 회차별 잠정 주도주 8회</span><span class="fold-sub">그 시각 값으로 고른 결과 · 늦은 시각이 위</span></summary>
-      <div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10:10</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>10:00</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:50</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:40</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:30</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:20</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:10</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:05</td><td class="muted">-</td><td class="muted">-</td></tr></tbody></table></div>
+      <summary><span class="fold-cap">01-01 장중 회차별 잠정 주도주 9회</span><span class="fold-sub">그 시각 값으로 고른 결과 · 늦은 시각이 위</span></summary>
+      <div class="tbl-wrap"><table><thead><tr><th>시각</th><th>1위</th><th>2위</th></tr></thead><tbody><tr><td>10:20</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>10:10</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>10:00</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:50</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:40</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:30</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:20</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:10</td><td class="muted">-</td><td class="muted">-</td></tr><tr><td>09:05</td><td class="muted">-</td><td class="muted">-</td></tr></tbody></table></div>
     </details>
     <div style="height:14px"></div>
     <div class="sub"><b>12-30 주도주</b> <span class="note">정규장 종가 기준 · '매수' = 이 종가에 매수 · 다음 거래일 매도 결과를 기록</span></div>
@@ -1573,7 +1573,7 @@ if (DAYS.length) {
 <div class="tab-panel" id="tab-today" role="tabpanel" hidden>
 <section>
     <div class="sechead"><h2>오늘의 후보</h2><span class="rule"></span>
-      <span class="note">판정 기준 <b>2026-12-30 종가</b> · 데이터 추출 2027-01-01 10:11</span></div>
+      <span class="note">판정 기준 <b>2026-12-30 종가</b> · 데이터 추출 2027-01-01 10:21</span></div>
     <div class="note" style="margin:0 0 8px"><span class="pill skip" style="margin-left:0">이전 방식</span> 2026-12-17 부터 매매 방식은 주도주매매입니다. 이 탭은 변곡점매매의 후보·일지를 기록으로 계속 남깁니다.</div>
     <div class="callout" style="margin-top:0;margin-bottom:14px"><b>15:34 종가 변곡 판정 — 실매매</b> (2026-12-30 16:08 · 종가 기준 · 18:00 애프터마켓 매수) 후보 <b>5건</b> — 상위: 현대바이오 (판정가 7,370 · 강도 +8.38%) · JYP Ent. (판정가 53,100 · 강도 +8.26%)<br><span style="color:var(--muted)">아래 표는 종가 확정 후 같은 규칙으로 다시 판정한 것이다. 15:00 스캔은 그 시각의 가격으로 판정하므로 종가와 차이가 나면 결과가 달라질 수 있다. 18:00 매수 때 후보 분석 <b>부적합</b> 판정 종목은 뺀다(2026-10-30). 2종목 중 하나가 빠지면 남은 한 종목에 한도 전액 — 신용 한도를 채운 뒤 남은 현금으로 같은 종목을 더 산다. 부분체결·미체결이면 19:00 보조 매수가 나머지를 다시 산다(2026-10-30).</span></div>
     <div class="sieve">
